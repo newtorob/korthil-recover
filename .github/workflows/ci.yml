@@ -1,0 +1,35 @@
+name: korthil-recover CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  verify-recovery:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ macos-15, ubuntu-22.04 ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build OS-only binary and run ASan/UBSan SHA-256 recovery tests
+        run: make test
+
+      - name: Enforce zero third-party shared library linkage
+        shell: bash
+        run: |
+          if [ "$(uname -s)" = "Darwin" ]; then
+            if otool -L bin/korthil-recover | tail -n +2 | grep -Ev '/usr/lib/(libc\+\+|libSystem)'; then
+              echo "Unexpected non-OS dependency in bin/korthil-recover"
+              exit 1
+            fi
+          else
+            if ldd bin/korthil-recover | grep -Ev 'linux-vdso|ld-linux|libstdc\+\+|libm\.so|libgcc_s|libc\.so'; then
+              echo "Unexpected non-OS dependency in bin/korthil-recover"
+              exit 1
+            fi
+          fi

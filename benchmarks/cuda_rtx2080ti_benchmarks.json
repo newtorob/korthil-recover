@@ -1,0 +1,86 @@
+{
+  "platform": {
+    "host": "Ubuntu 22.04 x86_64",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "sm_arch": "sm_75",
+    "vram_gb": 11,
+    "rated_bus_gbps": 616.0,
+    "compiler_host": "g++ 11.4.0",
+    "compiler_cuda": "nvcc 11.5.119",
+    "driver": "580.178.04",
+    "linux_recover_binary_bytes": 48128,
+    "linux_recover_os_only_ldd": ["libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6"]
+  },
+  "cross_os_recovery_proof": {
+    "packed_on": "macOS 15.7.3 Apple M2 Pro (ARM64)",
+    "recovered_on": "Ubuntu 22.04 Linux (x86_64)",
+    "command": "PATH=\"\" ./bin/korthil-recover recover smollm2_360m.korthil restored_smol.safetensors",
+    "sha256": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+    "exact_match": true
+  },
+  "spwin3_v2_gemv": [
+    {
+      "model": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "matrices": 198,
+      "gpu_unpack_bit_exact": true,
+      "raw_weight_bytes": 3553886208,
+      "korthil_vram_bytes": 2525223208,
+      "vram_saved_pct": 28.9447,
+      "raw_median_ms": 6.75101,
+      "korthil_median_ms": 5.6433,
+      "speedup": 1.19629,
+      "raw_gbps": 526.423,
+      "korthil_effective_bf16_gbps": 629.754,
+      "korthil_actual_dram_gbps": 447.473,
+      "exceeds_physical_bus_wall": true,
+      "max_abs_diff": 1.78814e-06,
+      "cosine_similarity": 1.0
+    },
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "matrices": 198,
+      "gpu_unpack_bit_exact": true,
+      "raw_weight_bytes": 1503133696,
+      "korthil_vram_bytes": 1072900240,
+      "vram_saved_pct": 28.6224,
+      "raw_median_ms": 3.01069,
+      "korthil_median_ms": 2.57165,
+      "speedup": 1.17072,
+      "raw_gbps": 499.266,
+      "korthil_effective_bf16_gbps": 584.502,
+      "korthil_actual_dram_gbps": 417.203,
+      "exceeds_physical_bus_wall": false,
+      "max_abs_diff": 4.17233e-07,
+      "cosine_similarity": 1.0
+    },
+    {
+      "model": "SmolLM2-360M-Instruct",
+      "matrices": 225,
+      "gpu_unpack_bit_exact": true,
+      "raw_weight_bytes": 723517440,
+      "korthil_vram_bytes": 517075204,
+      "vram_saved_pct": 28.5331,
+      "raw_median_ms": 1.77546,
+      "korthil_median_ms": 1.82682,
+      "speedup": 0.971886,
+      "raw_gbps": 407.511,
+      "korthil_effective_bf16_gbps": 396.054,
+      "korthil_actual_dram_gbps": 283.047,
+      "exceeds_physical_bus_wall": false,
+      "max_abs_diff": 4.29153e-06,
+      "cosine_similarity": 1.0
+    }
+  ],
+  "kv26_tok_cuda_decode": {
+    "model": "SmolLM2-360M-Instruct (2048-token held-out unseen document)",
+    "mode": "kv26-tok",
+    "parallel_rans_threads": 19840,
+    "raw_kv_bytes": 83886080,
+    "archive_bytes": 50274644,
+    "saved_pct": 40.0681,
+    "gpu_sha256_exact": true,
+    "got_sha256": "e1e1e9eabc9e9fd19dc951c0ff17891fcc4ae898d2f6a45c5f1bceb4903c8fb2",
+    "gpu_median_ms": 6.10362,
+    "gpu_decode_gbps": 13.7437
+  }
+}
