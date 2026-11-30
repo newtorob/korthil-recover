@@ -1,0 +1,67 @@
+{
+  "platform": {
+    "host": "Ubuntu 22.04 x86_64",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "sm_arch": "sm_75",
+    "pytorch": "2.12.0+cu130",
+    "transformers": "4.57.6",
+    "shared_library": "bin/libkorthil_cuda.so"
+  },
+  "batched_cuda_gemm": {
+    "DeepSeek-R1-Distill-Qwen-1.5B": [
+      {"batch_size": 1, "raw_ms": 6.68963, "korthil_ms": 5.64013, "speedup": 1.18608, "raw_gbps": 531.253, "korthil_effective_bf16_gbps": 630.107, "vram_saved_pct": 28.9447, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0},
+      {"batch_size": 2, "raw_ms": 6.66624, "korthil_ms": 6.34266, "speedup": 1.05102, "raw_gbps": 533.117, "korthil_effective_bf16_gbps": 560.315, "vram_saved_pct": 28.9447, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0},
+      {"batch_size": 4, "raw_ms": 8.90925, "korthil_ms": 10.8117, "speedup": 0.824034, "raw_gbps": 398.899, "korthil_effective_bf16_gbps": 328.706, "vram_saved_pct": 28.9447, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0},
+      {"batch_size": 8, "raw_ms": 18.3624, "korthil_ms": 18.9196, "speedup": 0.970545, "raw_gbps": 193.542, "korthil_effective_bf16_gbps": 187.841, "vram_saved_pct": 28.9447, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0}
+    ],
+    "Qwen/Qwen3-0.6B": [
+      {"batch_size": 1, "raw_ms": 3.01491, "korthil_ms": 2.65117, "speedup": 1.1372, "raw_gbps": 498.566, "korthil_effective_bf16_gbps": 566.97, "vram_saved_pct": 28.6224, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0},
+      {"batch_size": 2, "raw_ms": 3.05645, "korthil_ms": 2.96787, "speedup": 1.02984, "raw_gbps": 491.791, "korthil_effective_bf16_gbps": 506.469, "vram_saved_pct": 28.6224, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0},
+      {"batch_size": 4, "raw_ms": 4.13062, "korthil_ms": 4.67962, "speedup": 0.882684, "raw_gbps": 363.9, "korthil_effective_bf16_gbps": 321.209, "vram_saved_pct": 28.6224, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0},
+      {"batch_size": 8, "raw_ms": 7.38221, "korthil_ms": 8.39475, "speedup": 0.879384, "raw_gbps": 203.616, "korthil_effective_bf16_gbps": 179.056, "vram_saved_pct": 28.6224, "gpu_unpack_bit_exact": true, "cosine_similarity": 1.0}
+    ]
+  },
+  "huggingface_pytorch_drop_in": [
+    {
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "prompt_tokens": 25,
+      "generated_tokens": 64,
+      "token_exact_match": true,
+      "first_diff_token_idx": -1,
+      "last_step_logit_cosine": 0.9999961256980896,
+      "last_step_logit_max_diff": 0.0,
+      "raw_vram_bytes": 3556012544,
+      "korthil_vram_bytes": 2684811264,
+      "vram_saved_bytes": 871201280,
+      "vram_saved_pct_total": 24.499387142769315,
+      "linear_layers_compressed": 197,
+      "linear_saved_pct": 29.006239543197786,
+      "weight_unpack_bit_exact": true,
+      "pack_seconds": 3.5927,
+      "raw_tok_per_sec": 94.9821,
+      "korthil_tok_per_sec": 100.7039,
+      "generate_speedup": 1.0602
+    },
+    {
+      "model": "Qwen/Qwen3-0.6B",
+      "prompt_tokens": 19,
+      "generated_tokens": 64,
+      "token_exact_match": true,
+      "first_diff_token_idx": -1,
+      "last_step_logit_cosine": 0.9999957084655762,
+      "last_step_logit_max_diff": 0.0,
+      "raw_vram_bytes": 1192115712,
+      "korthil_vram_bytes": 992400384,
+      "vram_saved_bytes": 199715328,
+      "vram_saved_pct_total": 16.753015331451316,
+      "linear_layers_compressed": 196,
+      "skipped_tied_linear": 1,
+      "linear_saved_pct": 28.420546395438063,
+      "weight_unpack_bit_exact": true,
+      "pack_seconds": 1.0581,
+      "raw_tok_per_sec": 97.2153,
+      "korthil_tok_per_sec": 97.7755,
+      "generate_speedup": 1.0058
+    }
+  ]
+}

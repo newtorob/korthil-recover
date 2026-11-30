@@ -1,0 +1,27 @@
+{
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "gpu_total_bytes": 11336482816,
+  "gpu_free_before_bytes": 4590862336,
+  "model": "ibm-granite/granite-3.2-2b-instruct",
+  "raw_bf16_bytes": 5067063296,
+  "raw_bf16_oom": true,
+  "raw_bf16_oom_error": "CUDA out of memory. Tried to allocate 32.00 MiB. GPU 0 has a total capacity of 10.56 GiB of which 38.19 MiB is free. Process 1053334 has 5.94 GiB memory in use. Including non-PyTorch memory, this process has 4.39 GiB memory in use. Of the allocated memory 4.23 GiB is allocated by PyTorch, and 3.71 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+  "korthil_vram_bytes": 3705502208,
+  "vram_saved_bytes": 1361561088,
+  "vram_saved_pct_total": 26.870812706737503,
+  "linear_compression": {
+    "layers_compressed": 280,
+    "skipped_tied_linear": 1,
+    "raw_linear_bytes": 4865392640,
+    "korthil_linear_bytes": 3461688020,
+    "saved_pct": 28.850798360232655
+  },
+  "weight_unpack_verification": {
+    "bit_exact": true,
+    "layers_verified": 280
+  },
+  "pack_seconds": 5.620862973853946,
+  "generated_tokens": 64,
+  "korthil_tok_per_sec": 63.03313754092236,
+  "sample_output": "Lossless floating-point compression for GPU VRAM conserves space by encoding floating-point numbers more efficiently, reducing the overall data size without losing any information. This is achieved through algorithms that identify and exploit redundancies in the data, such as patterns or near-repeat"
+}
