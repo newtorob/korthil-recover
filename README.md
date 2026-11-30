@@ -58,4 +58,4 @@ Raw JSON outputs captured on Apple M2 Pro (16 GiB unified memory, 200 GB/s bus) 
 
 ## Commercial / Early Access
 
-To evaluate the closed-source Korthil GPU engine (`korthil-pack`, Metal 3, CUDA, PyTorch `libkorthil_cuda.so`, and `CKV6 v2` prefix-cache codecs) for inference serving or enterprise checkpoint fleets, visit **[korthil.com](https://korthil.com)** or open an early-access issue in this repository.
+To evaluate the closed-source Korthil GPU engine (`korthil-pack`, Metal 3, CUDA, PyTorch `libkorthil_cuda.so`, and `CKV6 v2` prefix-cache codecs) for inference serving or enterprise checkpoint fleets, email **[hello@korthil.com](mailto:hello@korthil.com?subject=Korthil%20Engine%20Early%20Access)** or visit **[korthil.com](https://korthil.com)**.
