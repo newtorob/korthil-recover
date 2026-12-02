@@ -39,10 +39,12 @@ sha256sum restored_ft.safetensors
 
 ## Measured Korthil Engine Benchmarks (`benchmarks/`)
 
-Raw JSON outputs captured on Apple M2 Pro (16 GiB unified memory, 200 GB/s bus) and NVIDIA RTX 2080 Ti (Ubuntu 22.04 x86_64, Intel i7-13700K, 11 GiB GDDR6, 616 GB/s bus):
+Raw JSON outputs captured on NVIDIA H100 80GB HBM3 SXM5 (`sm_90`, `3,350 GB/s` bus), NVIDIA RTX 2080 Ti (Ubuntu 22.04 x86_64, `sm_75`, `616 GB/s` bus), and Apple M2 Pro (16 GiB unified memory, `200 GB/s` bus):
 
 | Workload | Hardware | Size / Memory | Speed / Throughput | Proof | Ledger |
 | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`Llama-3-70B gate_up_proj`** (`57344x8192`, `SP-WIN3 v3` vs cuBLASLt) | **NVIDIA H100 80GB HBM3 (`sm_90`)** | **`939.5 -> 673.1 MB` (`-28.36%` HBM)** | **`3,473.3 GB/s` eff (`1.291x` vs cuBLASLt `2,690 GB/s`, above `3,350 GB/s` bus at `B=1..8`; `1.20x` at `B=16`, `1.10x` at `B=32`)** | `11/11` bit-exact unpack, `0` spills, **`cos=1.0`, `0.0` max diff** | `benchmarks/h100_tc_benchmark.json` |
+| **`Llama-3-70B TP1` / `Qwen2.5-7B` / `Llama-3-8B`** (full layer blocks) | **NVIDIA H100 80GB HBM3 (`sm_90`)** | **`-28.36%` HBM** (`1,711 -> 1,226 MB` on 70B) | **`3,122.9 GB/s` (`1.19x` at `B=4`, `1.10x` at `B=16`, `1.01x` at `B=32` on 70B); `1.18x` on Qwen-7B (`B=1..16`); `1.06x` on Llama-8B (`B=1..8`)** | `HMMA.16816.F32.BF16` SASS, `0` spills, `cos>=0.999996` | `benchmarks/h100_tc_benchmark.json` |
 | **`Qwen2.5-7B` Fine-Tune Lineage** (4 shards, `Base -> Instruct`) | Ubuntu x86_64 CPU | **`15.23 -> 4.73 GB` (`-68.95%`, `4.97 bpw`)** | **`182.0 s` `lineage-dir` pack / `40.4 s` `recover-dir` (`0.38 GB/s`, `8.03x` vs 1 thread)** (`zstd --patch-from` errors >2 GB; `zstd -19` `3.06 GB` vs `1.22 GB` on shard 1) | **`4/4` shards SHA-256 exact** (also verified with `47 KB` `PATH="" korthil-recover --base`) | `benchmarks/lineage_qwen25_7b.json`, `benchmarks/lineage_qwen25_7b_mt.json` |
 | **PyTorch CUDA `transformers` Drop-In** (`DeepSeek-R1-1.5B`) | RTX 2080 Ti CUDA (`PyTorch 2.12`) | **`3,556 -> 2,685 MB` (`-871 MB` VRAM, `-29.0%` linears)** | **`95.0 -> 100.7 tok/s` (`1.06x` stock `model.generate()`)** | `197/197` GPU bit-exact, **`64/64` exact tokens** (`0.0` max logit diff) | `benchmarks/pytorch_cuda_rtx2080ti.json` |
 | **Live OOM vs. Fits Losslessly** (`Granite-3.2-2B-Instruct`, `4.59 GB` free) | RTX 2080 Ti CUDA (`PyTorch 2.12`) | **Raw `5.07 GB` -> `CUDA OOM`**; Korthil **`3.71 GB` (`-26.9%`)** | **`63.0 tok/s` live generation** (`5.62s` pack) | `280/280` layers GPU bit-exact unpack | `benchmarks/oom_vs_fits_granite2b_rtx2080ti.json` |
