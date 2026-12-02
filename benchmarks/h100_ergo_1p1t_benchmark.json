@@ -1,0 +1,620 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "sm_arch": "sm_90",
+  "pytorch": "2.5.1+cu124",
+  "ergo_dspark_full": {
+    "model": "Amazon-FMR/Ergo-dspark",
+    "file_bytes": 6476228114,
+    "tensors_compressed_and_bit_exact": 38,
+    "raw_linear_gb": 6.476,
+    "korthil_linear_gb": 5.133,
+    "linear_saved_pct": 20.74,
+    "linear_bpw": 12.682,
+    "escape_rate_pct": 5.157,
+    "non_linear_gb": 0.0,
+    "sample_tensors": [
+      {
+        "name": "fc.weight",
+        "shape": [
+          8192,
+          40960
+        ],
+        "saved_pct": 27.2,
+        "esc_pct": 1.93
+      },
+      {
+        "name": "layers.0.mlp.down_proj.weight",
+        "shape": [
+          8192,
+          16384
+        ],
+        "saved_pct": -8.33,
+        "esc_pct": 19.693
+      },
+      {
+        "name": "layers.0.mlp.gate_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": -10.68,
+        "esc_pct": 20.87
+      },
+      {
+        "name": "layers.0.mlp.up_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": -9.66,
+        "esc_pct": 20.358
+      },
+      {
+        "name": "layers.0.self_attn.k_proj.weight",
+        "shape": [
+          1024,
+          8192
+        ],
+        "saved_pct": 28.29,
+        "esc_pct": 1.383
+      },
+      {
+        "name": "layers.0.self_attn.o_proj.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "saved_pct": 28.27,
+        "esc_pct": 1.394
+      },
+      {
+        "name": "layers.0.self_attn.q_proj.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "saved_pct": 27.27,
+        "esc_pct": 1.892
+      },
+      {
+        "name": "layers.0.self_attn.v_proj.weight",
+        "shape": [
+          1024,
+          8192
+        ],
+        "saved_pct": 27.52,
+        "esc_pct": 1.766
+      },
+      {
+        "name": "layers.1.mlp.down_proj.weight",
+        "shape": [
+          8192,
+          16384
+        ],
+        "saved_pct": 13.2,
+        "esc_pct": 8.926
+      },
+      {
+        "name": "layers.1.mlp.gate_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": 12.75,
+        "esc_pct": 9.154
+      },
+      {
+        "name": "layers.1.mlp.up_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": 12.83,
+        "esc_pct": 9.111
+      },
+      {
+        "name": "layers.1.self_attn.k_proj.weight",
+        "shape": [
+          1024,
+          8192
+        ],
+        "saved_pct": 28.01,
+        "esc_pct": 1.524
+      }
+    ],
+    "layer0_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.4747,
+        "korthil_ms": 0.8191,
+        "speedup_vs_cublas": 0.5795,
+        "cublas_gbps": 2332.68,
+        "korthil_effective_bf16_gbps": 1351.79,
+        "korthil_actual_dram_gbps": 1343.33,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 1.0
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.473,
+        "korthil_ms": 0.8203,
+        "speedup_vs_cublas": 0.5766,
+        "cublas_gbps": 2341.05,
+        "korthil_effective_bf16_gbps": 1349.94,
+        "korthil_actual_dram_gbps": 1341.5,
+        "cosine_min": 1.0,
+        "max_abs_diff": 1.0
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.4729,
+        "korthil_ms": 0.8228,
+        "speedup_vs_cublas": 0.5748,
+        "cublas_gbps": 2341.52,
+        "korthil_effective_bf16_gbps": 1345.84,
+        "korthil_actual_dram_gbps": 1337.43,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.4757,
+        "korthil_ms": 0.8305,
+        "speedup_vs_cublas": 0.5728,
+        "cublas_gbps": 2327.66,
+        "korthil_effective_bf16_gbps": 1333.24,
+        "korthil_actual_dram_gbps": 1324.91,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.4723,
+        "korthil_ms": 1.6783,
+        "speedup_vs_cublas": 0.2814,
+        "cublas_gbps": 2344.38,
+        "korthil_effective_bf16_gbps": 659.77,
+        "korthil_actual_dram_gbps": 655.65,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.5
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.4832,
+        "korthil_ms": 1.3924,
+        "speedup_vs_cublas": 0.347,
+        "cublas_gbps": 2291.74,
+        "korthil_effective_bf16_gbps": 795.25,
+        "korthil_actual_dram_gbps": 790.28,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      }
+    ],
+    "lm_head_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.1479,
+        "korthil_ms": 0.1094,
+        "speedup_vs_cublas": 1.3512,
+        "cublas_gbps": 1815.32,
+        "korthil_effective_bf16_gbps": 2452.81,
+        "korthil_actual_dram_gbps": 1829.3,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.1458,
+        "korthil_ms": 0.1114,
+        "speedup_vs_cublas": 1.3091,
+        "cublas_gbps": 1840.82,
+        "korthil_effective_bf16_gbps": 2409.83,
+        "korthil_actual_dram_gbps": 1797.25,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.1487,
+        "korthil_ms": 0.1172,
+        "speedup_vs_cublas": 1.2693,
+        "cublas_gbps": 1804.78,
+        "korthil_effective_bf16_gbps": 2290.72,
+        "korthil_actual_dram_gbps": 1708.42,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.1488,
+        "korthil_ms": 0.121,
+        "speedup_vs_cublas": 1.2298,
+        "cublas_gbps": 1803.61,
+        "korthil_effective_bf16_gbps": 2218.03,
+        "korthil_actual_dram_gbps": 1654.21,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.1524,
+        "korthil_ms": 0.1325,
+        "speedup_vs_cublas": 1.1507,
+        "cublas_gbps": 1760.83,
+        "korthil_effective_bf16_gbps": 2026.23,
+        "korthil_actual_dram_gbps": 1511.16,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.1417,
+        "korthil_ms": 0.1506,
+        "speedup_vs_cublas": 0.9409,
+        "cublas_gbps": 1894.87,
+        "korthil_effective_bf16_gbps": 1782.91,
+        "korthil_actual_dram_gbps": 1329.7,
+        "cosine_min": 0.9999998,
+        "max_abs_diff": 0.0
+      }
+    ]
+  },
+  "ergo_bf16_layer0_dense": {
+    "shard": "model-00002-of-00065.safetensors",
+    "tensors_compressed_and_bit_exact": 4,
+    "raw_gb": 1.376,
+    "korthil_gb": 0.993,
+    "saved_pct": 27.83,
+    "bpw": 11.547,
+    "escape_rate_pct": 1.611,
+    "tensors": [
+      {
+        "name": "layers.0.attention.wo.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "saved_pct": 27.98,
+        "esc_pct": 1.539
+      },
+      {
+        "name": "layers.0.attention.wqkv.weight",
+        "shape": [
+          10240,
+          8192
+        ],
+        "saved_pct": 28.01,
+        "esc_pct": 1.524
+      },
+      {
+        "name": "layers.0.feed_forward.down.weight",
+        "shape": [
+          8192,
+          32768
+        ],
+        "saved_pct": 27.82,
+        "esc_pct": 1.617
+      },
+      {
+        "name": "layers.0.feed_forward.up.weight",
+        "shape": [
+          32768,
+          8192
+        ],
+        "saved_pct": 27.76,
+        "esc_pct": 1.65
+      }
+    ],
+    "h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.5639,
+        "korthil_ms": 0.4996,
+        "speedup_vs_cublas": 1.1288,
+        "cublas_gbps": 2439.66,
+        "korthil_effective_bf16_gbps": 2753.93,
+        "korthil_actual_dram_gbps": 1987.44,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.5578,
+        "korthil_ms": 0.4977,
+        "speedup_vs_cublas": 1.1207,
+        "cublas_gbps": 2466.53,
+        "korthil_effective_bf16_gbps": 2764.2,
+        "korthil_actual_dram_gbps": 1994.85,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.5563,
+        "korthil_ms": 0.4998,
+        "speedup_vs_cublas": 1.1129,
+        "cublas_gbps": 2473.2,
+        "korthil_effective_bf16_gbps": 2752.34,
+        "korthil_actual_dram_gbps": 1986.29,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.5367,
+        "korthil_ms": 0.5126,
+        "speedup_vs_cublas": 1.0469,
+        "cublas_gbps": 2563.3,
+        "korthil_effective_bf16_gbps": 2683.62,
+        "korthil_actual_dram_gbps": 1936.7,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.5386,
+        "korthil_ms": 0.5643,
+        "speedup_vs_cublas": 0.9545,
+        "cublas_gbps": 2554.16,
+        "korthil_effective_bf16_gbps": 2437.86,
+        "korthil_actual_dram_gbps": 1759.34,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.5418,
+        "korthil_ms": 0.6416,
+        "speedup_vs_cublas": 0.8444,
+        "cublas_gbps": 2539.22,
+        "korthil_effective_bf16_gbps": 2144.22,
+        "korthil_actual_dram_gbps": 1547.43,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      }
+    ]
+  },
+  "ergo_bf16_layer30_moe256": {
+    "shard": "model-00032-of-00065.safetensors",
+    "matrices_verified_bit_exact": 517,
+    "raw_gb": 34.934,
+    "korthil_gb": 25.695,
+    "saved_pct": 26.45,
+    "bpw": 11.768,
+    "escape_rate_pct": 2.303,
+    "tensors": [
+      {
+        "name": "layers.30.attention.wo.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "raw_mb": 134.22,
+        "korthil_mb": 97.03,
+        "saved_pct": 27.7,
+        "esc_pct": 1.675
+      },
+      {
+        "name": "layers.30.attention.wqkv.weight",
+        "shape": [
+          10240,
+          8192
+        ],
+        "raw_mb": 167.77,
+        "korthil_mb": 121.91,
+        "saved_pct": 27.34,
+        "esc_pct": 1.859
+      },
+      {
+        "name": "layers.30.feed_forward.down_proj",
+        "shape": [
+          256,
+          4096,
+          8192
+        ],
+        "experts_verified": 256,
+        "raw_gb": 17.18,
+        "korthil_gb": 12.612,
+        "saved_pct": 26.59,
+        "esc_pct": 2.235
+      },
+      {
+        "name": "layers.30.feed_forward.gate_kernel",
+        "shape": [
+          8192,
+          256
+        ],
+        "raw_mb": 4.19,
+        "korthil_mb": 3.07,
+        "saved_pct": 26.73,
+        "esc_pct": 2.16
+      },
+      {
+        "name": "layers.30.feed_forward.shared_down_proj",
+        "shape": [
+          8192,
+          8192
+        ],
+        "raw_mb": 134.22,
+        "korthil_mb": 111.42,
+        "saved_pct": 16.98,
+        "esc_pct": 7.035
+      },
+      {
+        "name": "layers.30.feed_forward.shared_up_proj",
+        "shape": [
+          8192,
+          8192
+        ],
+        "raw_mb": 134.22,
+        "korthil_mb": 111.95,
+        "saved_pct": 16.59,
+        "esc_pct": 7.233
+      },
+      {
+        "name": "layers.30.feed_forward.up_proj",
+        "shape": [
+          256,
+          8192,
+          4096
+        ],
+        "experts_verified": 256,
+        "raw_gb": 17.18,
+        "korthil_gb": 12.637,
+        "saved_pct": 26.44,
+        "esc_pct": 2.306
+      }
+    ],
+    "active_layer_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.7043,
+        "korthil_ms": 2.0482,
+        "speedup_vs_cublas": 0.3439,
+        "cublas_gbps": 2334.4,
+        "korthil_effective_bf16_gbps": 802.74,
+        "korthil_actual_dram_gbps": 597.3,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.6943,
+        "korthil_ms": 2.0281,
+        "speedup_vs_cublas": 0.3424,
+        "cublas_gbps": 2367.97,
+        "korthil_effective_bf16_gbps": 810.71,
+        "korthil_actual_dram_gbps": 603.23,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.6954,
+        "korthil_ms": 2.0221,
+        "speedup_vs_cublas": 0.3439,
+        "cublas_gbps": 2364.27,
+        "korthil_effective_bf16_gbps": 813.09,
+        "korthil_actual_dram_gbps": 605.0,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.7015,
+        "korthil_ms": 2.0241,
+        "speedup_vs_cublas": 0.3466,
+        "cublas_gbps": 2343.88,
+        "korthil_effective_bf16_gbps": 812.31,
+        "korthil_actual_dram_gbps": 604.42,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.7043,
+        "korthil_ms": 2.0793,
+        "speedup_vs_cublas": 0.3387,
+        "cublas_gbps": 2334.62,
+        "korthil_effective_bf16_gbps": 790.74,
+        "korthil_actual_dram_gbps": 588.37,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.7341,
+        "korthil_ms": 2.2082,
+        "speedup_vs_cublas": 0.3324,
+        "cublas_gbps": 2239.67,
+        "korthil_effective_bf16_gbps": 744.57,
+        "korthil_actual_dram_gbps": 554.01,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      }
+    ],
+    "stacked_8_experts_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.2278,
+        "korthil_ms": 0.1693,
+        "speedup_vs_cublas": 1.345,
+        "cublas_gbps": 2357.01,
+        "korthil_effective_bf16_gbps": 3170.3,
+        "korthil_actual_dram_gbps": 2308.11,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.2299,
+        "korthil_ms": 0.17,
+        "speedup_vs_cublas": 1.352,
+        "cublas_gbps": 2335.68,
+        "korthil_effective_bf16_gbps": 3157.77,
+        "korthil_actual_dram_gbps": 2298.99,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.23,
+        "korthil_ms": 0.1712,
+        "speedup_vs_cublas": 1.3438,
+        "cublas_gbps": 2334.06,
+        "korthil_effective_bf16_gbps": 3136.51,
+        "korthil_actual_dram_gbps": 2283.52,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.2309,
+        "korthil_ms": 0.1748,
+        "speedup_vs_cublas": 1.3206,
+        "cublas_gbps": 2325.0,
+        "korthil_effective_bf16_gbps": 3070.5,
+        "korthil_actual_dram_gbps": 2235.46,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.2291,
+        "korthil_ms": 0.182,
+        "speedup_vs_cublas": 1.2591,
+        "cublas_gbps": 2343.51,
+        "korthil_effective_bf16_gbps": 2950.62,
+        "korthil_actual_dram_gbps": 2148.18,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.2428,
+        "korthil_ms": 0.2139,
+        "speedup_vs_cublas": 1.1351,
+        "cublas_gbps": 2211.02,
+        "korthil_effective_bf16_gbps": 2509.68,
+        "korthil_actual_dram_gbps": 1827.16,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      }
+    ],
+    "full_1p1t_cluster_projection": {
+      "raw_bf16_gb": 2215.67,
+      "projected_korthil_gb": 1629.7,
+      "projected_hbm_saved_gb": 586.0,
+      "raw_min_h100_80gb_gpus": 28,
+      "raw_8xh100_nodes": 4,
+      "korthil_min_h100_80gb_gpus": 22,
+      "korthil_8xh100_nodes": 3
+    }
+  },
+  "modal_meta": {
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 81559 MiB, 2619 MHz, 620.70.06",
+    "nvcc_version": "Build cuda_12.4.r12.4/compiler.34097967_0",
+    "elapsed_gpu_seconds": 43.4,
+    "est_cost_usd_h100": 0.0521
+  }
+}

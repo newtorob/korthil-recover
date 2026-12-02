@@ -1,0 +1,148 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "sm_arch": "sm_90",
+  "total_hbm_gb": 85.03,
+  "pytorch": "2.5.1+cu124",
+  "model": "Qwen/Qwen2.5-32B-Instruct",
+  "model_load_seconds": 57.74,
+  "pack_seconds": 3.009,
+  "memory": {
+    "raw_model_hbm_bytes": 65529885184,
+    "korthil_model_hbm_bytes": 49192819712,
+    "hbm_saved_bytes": 16337065472,
+    "raw_model_hbm_gb": 65.53,
+    "korthil_model_hbm_gb": 49.193,
+    "hbm_saved_gb": 16.337,
+    "hbm_saved_pct": 24.93,
+    "linear_compression": {
+      "layers_compressed": 449,
+      "skipped_tied_linear": 0,
+      "raw_linear_bytes": 63968378880,
+      "korthil_linear_bytes": 47314520180,
+      "saved_pct": 26.034517353083807,
+      "layers_verified_bit_exact": 449,
+      "all_bit_exact": true
+    }
+  },
+  "eager_generate_b1": {
+    "prompt_tokens": 57,
+    "generated_tokens": 64,
+    "token_exact_match": true,
+    "first_diff_token_idx": -1,
+    "last_step_logit_cosine": 0.9999582,
+    "last_step_logit_max_diff": 0.25,
+    "raw_tok_per_sec": 31.55,
+    "korthil_tok_per_sec": 30.12,
+    "eager_speedup": 0.9545,
+    "sample_output": "Lossless floating-point weight compression reduces the memory bandwidth requirements for loading weights into the GPU, allowing memory-bound large language model (LLM) decoding processes to proceed faster. By compressing weights without losing precision, this technique enables quicker data transfer rates between memory and processing units, which is crucial for performance in memory-intensive tasks"
+  },
+  "batched_static_cache_decode": [
+    {
+      "batch_size": 1,
+      "raw_cuda_graph": true,
+      "korthil_cuda_graph": true,
+      "raw_step_ms": 28.153,
+      "korthil_step_ms": 28.976,
+      "speedup": 0.9716,
+      "raw_per_user_tok_s": 35.52,
+      "korthil_per_user_tok_s": 34.51,
+      "raw_aggregate_tok_s": 35.52,
+      "korthil_aggregate_tok_s": 34.51,
+      "raw_peak_hbm_gb": 65.67,
+      "korthil_peak_hbm_gb": 49.563,
+      "b1_graphed_tokens_exact": true
+    },
+    {
+      "batch_size": 4,
+      "raw_cuda_graph": true,
+      "korthil_cuda_graph": true,
+      "raw_step_ms": 30.744,
+      "korthil_step_ms": 31.388,
+      "speedup": 0.9795,
+      "raw_per_user_tok_s": 32.53,
+      "korthil_per_user_tok_s": 31.86,
+      "raw_aggregate_tok_s": 130.11,
+      "korthil_aggregate_tok_s": 127.44,
+      "raw_peak_hbm_gb": 66.042,
+      "korthil_peak_hbm_gb": 49.926,
+      "b1_graphed_tokens_exact": null
+    },
+    {
+      "batch_size": 8,
+      "raw_cuda_graph": true,
+      "korthil_cuda_graph": true,
+      "raw_step_ms": 33.382,
+      "korthil_step_ms": 34.672,
+      "speedup": 0.9628,
+      "raw_per_user_tok_s": 29.96,
+      "korthil_per_user_tok_s": 28.84,
+      "raw_aggregate_tok_s": 239.65,
+      "korthil_aggregate_tok_s": 230.73,
+      "raw_peak_hbm_gb": 66.65,
+      "korthil_peak_hbm_gb": 50.509,
+      "b1_graphed_tokens_exact": null
+    },
+    {
+      "batch_size": 16,
+      "raw_cuda_graph": true,
+      "korthil_cuda_graph": true,
+      "raw_step_ms": 38.167,
+      "korthil_step_ms": 43.08,
+      "speedup": 0.886,
+      "raw_per_user_tok_s": 26.2,
+      "korthil_per_user_tok_s": 23.21,
+      "raw_aggregate_tok_s": 419.22,
+      "korthil_aggregate_tok_s": 371.4,
+      "raw_peak_hbm_gb": 67.703,
+      "korthil_peak_hbm_gb": 51.503,
+      "b1_graphed_tokens_exact": null
+    },
+    {
+      "batch_size": 32,
+      "raw_cuda_graph": true,
+      "korthil_cuda_graph": true,
+      "raw_step_ms": 47.592,
+      "korthil_step_ms": 55.597,
+      "speedup": 0.856,
+      "raw_per_user_tok_s": 21.01,
+      "korthil_per_user_tok_s": 17.99,
+      "raw_aggregate_tok_s": 672.38,
+      "korthil_aggregate_tok_s": 575.57,
+      "raw_peak_hbm_gb": 69.776,
+      "korthil_peak_hbm_gb": 53.462,
+      "b1_graphed_tokens_exact": null
+    }
+  ],
+  "concurrency_oom_vs_fits_32x3k": {
+    "batch_size": 32,
+    "max_cache_len": 3072,
+    "active_kv_tokens": 98304,
+    "raw_bf16": {
+      "batch_size": 32,
+      "max_cache_len": 3072,
+      "oom": true,
+      "error": "CUDA out of memory. Tried to allocate 192.00 MiB. GPU 0 has a total capacity of 79.19 GiB of which 53.25 MiB is free. Process 1 has 79.02 GiB memory in use. Of the allocated memory 78.28 GiB is allocated by PyTorch, and 3.83 MiB is reserved",
+      "alloc_hbm_gb": 84.052,
+      "peak_hbm_gb": 84.052
+    },
+    "korthil_spwin3_v3": {
+      "batch_size": 32,
+      "max_cache_len": 3072,
+      "oom": false,
+      "cuda_graph": true,
+      "decode_steps": 20,
+      "step_ms": 225.668,
+      "per_user_tok_per_sec": 4.43,
+      "aggregate_tok_per_sec": 141.8,
+      "alloc_hbm_gb": 75.183,
+      "peak_hbm_gb": 77.449,
+      "sample_tokens_b1": []
+    }
+  },
+  "modal_meta": {
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 81559 MiB, 2619 MHz, 620.70.06",
+    "nvcc_version": "Build cuda_12.4.r12.4/compiler.34097967_0",
+    "elapsed_gpu_seconds": 112.46,
+    "est_cost_usd_h100": 0.135
+  }
+}
