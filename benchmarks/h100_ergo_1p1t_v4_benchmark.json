@@ -1,0 +1,676 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "sm_arch": "sm_90a",
+  "engine": "v4ss_esc16_wgmma",
+  "pytorch": "2.5.1+cu124",
+  "ergo_dspark_full": {
+    "model": "Amazon-FMR/Ergo-dspark",
+    "file_bytes": 6476228114,
+    "tensors_compressed_and_bit_exact": 38,
+    "raw_linear_gb": 6.476,
+    "korthil_linear_gb": 4.627,
+    "linear_saved_pct": 28.56,
+    "linear_bpw": 11.431,
+    "escape_rate_pct": 2.543,
+    "non_linear_gb": 0.0,
+    "sample_tensors": [
+      {
+        "name": "fc.weight",
+        "shape": [
+          8192,
+          40960
+        ],
+        "saved_pct": 29.22,
+        "esc_pct": 1.924
+      },
+      {
+        "name": "layers.0.mlp.down_proj.weight",
+        "shape": [
+          8192,
+          16384
+        ],
+        "saved_pct": 16.5,
+        "esc_pct": 14.644
+      },
+      {
+        "name": "layers.0.mlp.gate_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": 28.76,
+        "esc_pct": 2.369
+      },
+      {
+        "name": "layers.0.mlp.up_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": 28.7,
+        "esc_pct": 2.424
+      },
+      {
+        "name": "layers.0.self_attn.k_proj.weight",
+        "shape": [
+          1024,
+          8192
+        ],
+        "saved_pct": 29.75,
+        "esc_pct": 1.376
+      },
+      {
+        "name": "layers.0.self_attn.o_proj.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "saved_pct": 29.75,
+        "esc_pct": 1.383
+      },
+      {
+        "name": "layers.0.self_attn.q_proj.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "saved_pct": 29.26,
+        "esc_pct": 1.869
+      },
+      {
+        "name": "layers.0.self_attn.v_proj.weight",
+        "shape": [
+          1024,
+          8192
+        ],
+        "saved_pct": 29.36,
+        "esc_pct": 1.766
+      },
+      {
+        "name": "layers.1.mlp.down_proj.weight",
+        "shape": [
+          8192,
+          16384
+        ],
+        "saved_pct": 23.04,
+        "esc_pct": 8.102
+      },
+      {
+        "name": "layers.1.mlp.gate_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": 29.72,
+        "esc_pct": 1.409
+      },
+      {
+        "name": "layers.1.mlp.up_proj.weight",
+        "shape": [
+          16384,
+          8192
+        ],
+        "saved_pct": 29.77,
+        "esc_pct": 1.355
+      },
+      {
+        "name": "layers.1.self_attn.k_proj.weight",
+        "shape": [
+          1024,
+          8192
+        ],
+        "saved_pct": 29.6,
+        "esc_pct": 1.524
+      }
+    ],
+    "layer0_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.4238,
+        "korthil_ms": 0.3872,
+        "speedup_vs_cublas": 1.0944,
+        "cublas_gbps": 2613.03,
+        "korthil_effective_bf16_gbps": 2859.76,
+        "korthil_actual_dram_gbps": 2116.87,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 1.0
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.42,
+        "korthil_ms": 0.3849,
+        "speedup_vs_cublas": 1.0911,
+        "cublas_gbps": 2636.53,
+        "korthil_effective_bf16_gbps": 2876.85,
+        "korthil_actual_dram_gbps": 2129.53,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.4219,
+        "korthil_ms": 0.392,
+        "speedup_vs_cublas": 1.0763,
+        "cublas_gbps": 2624.67,
+        "korthil_effective_bf16_gbps": 2824.85,
+        "korthil_actual_dram_gbps": 2091.03,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.4266,
+        "korthil_ms": 0.3957,
+        "speedup_vs_cublas": 1.0781,
+        "cublas_gbps": 2595.35,
+        "korthil_effective_bf16_gbps": 2798.06,
+        "korthil_actual_dram_gbps": 2071.2,
+        "cosine_min": 0.9999998,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.4299,
+        "korthil_ms": 0.4164,
+        "speedup_vs_cublas": 1.0323,
+        "cublas_gbps": 2575.67,
+        "korthil_effective_bf16_gbps": 2658.92,
+        "korthil_actual_dram_gbps": 1968.21,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.4308,
+        "korthil_ms": 0.4854,
+        "speedup_vs_cublas": 0.8874,
+        "cublas_gbps": 2570.51,
+        "korthil_effective_bf16_gbps": 2280.97,
+        "korthil_actual_dram_gbps": 1688.44,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      },
+      {
+        "batch_size": 64,
+        "cublas_ms": 0.4459,
+        "korthil_ms": 0.5631,
+        "speedup_vs_cublas": 0.7919,
+        "cublas_gbps": 2483.19,
+        "korthil_effective_bf16_gbps": 1966.55,
+        "korthil_actual_dram_gbps": 1455.69,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 2.0
+      }
+    ],
+    "lm_head_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.1052,
+        "korthil_ms": 0.082,
+        "speedup_vs_cublas": 1.2827,
+        "cublas_gbps": 2552.77,
+        "korthil_effective_bf16_gbps": 3274.5,
+        "korthil_actual_dram_gbps": 2355.21,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.1049,
+        "korthil_ms": 0.0832,
+        "speedup_vs_cublas": 1.2606,
+        "cublas_gbps": 2559.25,
+        "korthil_effective_bf16_gbps": 3226.29,
+        "korthil_actual_dram_gbps": 2320.54,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.1069,
+        "korthil_ms": 0.0834,
+        "speedup_vs_cublas": 1.2812,
+        "cublas_gbps": 2511.5,
+        "korthil_effective_bf16_gbps": 3217.82,
+        "korthil_actual_dram_gbps": 2314.45,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.1084,
+        "korthil_ms": 0.0845,
+        "speedup_vs_cublas": 1.2827,
+        "cublas_gbps": 2476.97,
+        "korthil_effective_bf16_gbps": 3177.17,
+        "korthil_actual_dram_gbps": 2285.2,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.1103,
+        "korthil_ms": 0.0939,
+        "speedup_vs_cublas": 1.1747,
+        "cublas_gbps": 2432.81,
+        "korthil_effective_bf16_gbps": 2857.78,
+        "korthil_actual_dram_gbps": 2055.48,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.1174,
+        "korthil_ms": 0.1145,
+        "speedup_vs_cublas": 1.0245,
+        "cublas_gbps": 2287.39,
+        "korthil_effective_bf16_gbps": 2343.45,
+        "korthil_actual_dram_gbps": 1685.55,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.0
+      },
+      {
+        "batch_size": 64,
+        "cublas_ms": 0.1278,
+        "korthil_ms": 0.152,
+        "speedup_vs_cublas": 0.8406,
+        "cublas_gbps": 2100.11,
+        "korthil_effective_bf16_gbps": 1765.44,
+        "korthil_actual_dram_gbps": 1269.81,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.0
+      }
+    ]
+  },
+  "ergo_bf16_layer0_dense": {
+    "shard": "model-00002-of-00065.safetensors",
+    "tensors_compressed_and_bit_exact": 4,
+    "raw_gb": 1.376,
+    "korthil_gb": 0.969,
+    "saved_pct": 29.55,
+    "bpw": 11.271,
+    "escape_rate_pct": 1.582,
+    "tensors": [
+      {
+        "name": "layers.0.attention.wo.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "saved_pct": 29.59,
+        "esc_pct": 1.539
+      },
+      {
+        "name": "layers.0.attention.wqkv.weight",
+        "shape": [
+          10240,
+          8192
+        ],
+        "saved_pct": 29.64,
+        "esc_pct": 1.483
+      },
+      {
+        "name": "layers.0.feed_forward.down.weight",
+        "shape": [
+          8192,
+          32768
+        ],
+        "saved_pct": 29.53,
+        "esc_pct": 1.617
+      },
+      {
+        "name": "layers.0.feed_forward.up.weight",
+        "shape": [
+          32768,
+          8192
+        ],
+        "saved_pct": 29.54,
+        "esc_pct": 1.587
+      }
+    ],
+    "h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.5022,
+        "korthil_ms": 0.372,
+        "speedup_vs_cublas": 1.35,
+        "cublas_gbps": 2739.34,
+        "korthil_effective_bf16_gbps": 3698.06,
+        "korthil_actual_dram_gbps": 2605.16,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.4985,
+        "korthil_ms": 0.3785,
+        "speedup_vs_cublas": 1.317,
+        "cublas_gbps": 2759.89,
+        "korthil_effective_bf16_gbps": 3634.84,
+        "korthil_actual_dram_gbps": 2560.62,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.4981,
+        "korthil_ms": 0.3811,
+        "speedup_vs_cublas": 1.3068,
+        "cublas_gbps": 2762.16,
+        "korthil_effective_bf16_gbps": 3609.56,
+        "korthil_actual_dram_gbps": 2542.81,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.4792,
+        "korthil_ms": 0.3853,
+        "speedup_vs_cublas": 1.2436,
+        "cublas_gbps": 2871.13,
+        "korthil_effective_bf16_gbps": 3570.51,
+        "korthil_actual_dram_gbps": 2515.3,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.4785,
+        "korthil_ms": 0.4169,
+        "speedup_vs_cublas": 1.1478,
+        "cublas_gbps": 2874.98,
+        "korthil_effective_bf16_gbps": 3299.77,
+        "korthil_actual_dram_gbps": 2324.57,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.4813,
+        "korthil_ms": 0.4844,
+        "speedup_vs_cublas": 0.9936,
+        "cublas_gbps": 2858.08,
+        "korthil_effective_bf16_gbps": 2839.86,
+        "korthil_actual_dram_gbps": 2000.58,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 64,
+        "cublas_ms": 0.4783,
+        "korthil_ms": 0.5628,
+        "speedup_vs_cublas": 0.8498,
+        "cublas_gbps": 2876.24,
+        "korthil_effective_bf16_gbps": 2444.33,
+        "korthil_actual_dram_gbps": 1721.94,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      }
+    ]
+  },
+  "ergo_bf16_layer30_moe256": {
+    "shard": "model-00032-of-00065.safetensors",
+    "matrices_verified_bit_exact": 517,
+    "raw_gb": 34.934,
+    "korthil_gb": 24.687,
+    "saved_pct": 29.33,
+    "bpw": 11.307,
+    "escape_rate_pct": 1.783,
+    "tensors": [
+      {
+        "name": "layers.30.attention.wo.weight",
+        "shape": [
+          8192,
+          8192
+        ],
+        "raw_mb": 134.22,
+        "korthil_mb": 94.57,
+        "saved_pct": 29.54,
+        "esc_pct": 1.59
+      },
+      {
+        "name": "layers.30.attention.wqkv.weight",
+        "shape": [
+          10240,
+          8192
+        ],
+        "raw_mb": 167.77,
+        "korthil_mb": 118.19,
+        "saved_pct": 29.55,
+        "esc_pct": 1.576
+      },
+      {
+        "name": "layers.30.feed_forward.down_proj",
+        "shape": [
+          256,
+          4096,
+          8192
+        ],
+        "experts_verified": 256,
+        "raw_gb": 17.18,
+        "korthil_gb": 12.062,
+        "saved_pct": 29.79,
+        "esc_pct": 1.338
+      },
+      {
+        "name": "layers.30.feed_forward.gate_kernel",
+        "shape": [
+          8192,
+          256
+        ],
+        "raw_mb": 4.19,
+        "korthil_mb": 3.01,
+        "saved_pct": 28.28,
+        "esc_pct": 2.089
+      },
+      {
+        "name": "layers.30.feed_forward.shared_down_proj",
+        "shape": [
+          8192,
+          8192
+        ],
+        "raw_mb": 134.22,
+        "korthil_mb": 94.84,
+        "saved_pct": 29.34,
+        "esc_pct": 1.792
+      },
+      {
+        "name": "layers.30.feed_forward.shared_up_proj",
+        "shape": [
+          8192,
+          8192
+        ],
+        "raw_mb": 134.22,
+        "korthil_mb": 101.92,
+        "saved_pct": 24.06,
+        "esc_pct": 7.063
+      },
+      {
+        "name": "layers.30.feed_forward.up_proj",
+        "shape": [
+          256,
+          8192,
+          4096
+        ],
+        "experts_verified": 256,
+        "raw_gb": 17.18,
+        "korthil_gb": 12.213,
+        "saved_pct": 28.91,
+        "esc_pct": 2.19
+      }
+    ],
+    "active_layer_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.6563,
+        "korthil_ms": 0.6001,
+        "speedup_vs_cublas": 1.0935,
+        "cublas_gbps": 2505.39,
+        "korthil_effective_bf16_gbps": 2739.67,
+        "korthil_actual_dram_gbps": 1944.12,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.6489,
+        "korthil_ms": 0.6019,
+        "speedup_vs_cublas": 1.0781,
+        "cublas_gbps": 2533.65,
+        "korthil_effective_bf16_gbps": 2731.4,
+        "korthil_actual_dram_gbps": 1938.26,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.6508,
+        "korthil_ms": 0.6046,
+        "speedup_vs_cublas": 1.0765,
+        "cublas_gbps": 2526.33,
+        "korthil_effective_bf16_gbps": 2719.5,
+        "korthil_actual_dram_gbps": 1929.81,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.6571,
+        "korthil_ms": 0.6104,
+        "speedup_vs_cublas": 1.0765,
+        "cublas_gbps": 2502.06,
+        "korthil_effective_bf16_gbps": 2693.4,
+        "korthil_actual_dram_gbps": 1911.29,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.6609,
+        "korthil_ms": 0.6481,
+        "speedup_vs_cublas": 1.0197,
+        "cublas_gbps": 2487.81,
+        "korthil_effective_bf16_gbps": 2536.92,
+        "korthil_actual_dram_gbps": 1800.25,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.6844,
+        "korthil_ms": 0.7525,
+        "speedup_vs_cublas": 0.9095,
+        "cublas_gbps": 2402.42,
+        "korthil_effective_bf16_gbps": 2184.89,
+        "korthil_actual_dram_gbps": 1550.44,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      },
+      {
+        "batch_size": 64,
+        "cublas_ms": 0.6714,
+        "korthil_ms": 0.8484,
+        "speedup_vs_cublas": 0.7914,
+        "cublas_gbps": 2448.91,
+        "korthil_effective_bf16_gbps": 1938.06,
+        "korthil_actual_dram_gbps": 1375.29,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00781
+      }
+    ],
+    "stacked_8_experts_h100_sweep": [
+      {
+        "batch_size": 1,
+        "cublas_ms": 0.1819,
+        "korthil_ms": 0.1405,
+        "speedup_vs_cublas": 1.2948,
+        "cublas_gbps": 2951.55,
+        "korthil_effective_bf16_gbps": 3821.62,
+        "korthil_actual_dram_gbps": 2706.69,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.00195
+      },
+      {
+        "batch_size": 2,
+        "cublas_ms": 0.1824,
+        "korthil_ms": 0.1411,
+        "speedup_vs_cublas": 1.2926,
+        "cublas_gbps": 2942.57,
+        "korthil_effective_bf16_gbps": 3803.7,
+        "korthil_actual_dram_gbps": 2694.0,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.00195
+      },
+      {
+        "batch_size": 4,
+        "cublas_ms": 0.1789,
+        "korthil_ms": 0.1427,
+        "speedup_vs_cublas": 1.2535,
+        "cublas_gbps": 3001.66,
+        "korthil_effective_bf16_gbps": 3762.72,
+        "korthil_actual_dram_gbps": 2664.97,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.00195
+      },
+      {
+        "batch_size": 8,
+        "cublas_ms": 0.1805,
+        "korthil_ms": 0.1466,
+        "speedup_vs_cublas": 1.2315,
+        "cublas_gbps": 2973.73,
+        "korthil_effective_bf16_gbps": 3662.12,
+        "korthil_actual_dram_gbps": 2593.73,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 16,
+        "cublas_ms": 0.1819,
+        "korthil_ms": 0.1568,
+        "speedup_vs_cublas": 1.1595,
+        "cublas_gbps": 2952.13,
+        "korthil_effective_bf16_gbps": 3423.06,
+        "korthil_actual_dram_gbps": 2424.4,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 32,
+        "cublas_ms": 0.1942,
+        "korthil_ms": 0.1874,
+        "speedup_vs_cublas": 1.036,
+        "cublas_gbps": 2765.14,
+        "korthil_effective_bf16_gbps": 2864.57,
+        "korthil_actual_dram_gbps": 2028.85,
+        "cosine_min": 0.9999999,
+        "max_abs_diff": 0.00391
+      },
+      {
+        "batch_size": 64,
+        "cublas_ms": 0.2021,
+        "korthil_ms": 0.2342,
+        "speedup_vs_cublas": 0.8631,
+        "cublas_gbps": 2656.2,
+        "korthil_effective_bf16_gbps": 2292.61,
+        "korthil_actual_dram_gbps": 1623.76,
+        "cosine_min": 1.0,
+        "max_abs_diff": 0.00391
+      }
+    ],
+    "full_1p1t_cluster_projection": {
+      "raw_bf16_gb": 2215.67,
+      "projected_korthil_gb": 1565.7,
+      "projected_hbm_saved_gb": 649.9,
+      "raw_min_h100_80gb_gpus": 28,
+      "raw_8xh100_nodes": 4,
+      "korthil_min_h100_80gb_gpus": 21,
+      "korthil_8xh100_nodes": 3
+    }
+  },
+  "modal_meta": {
+    "nvidia_smi": "NVIDIA H100 80GB HBM3, 81559 MiB, 2619 MHz, 620.70.06",
+    "nvcc_version": "Build cuda_12.4.r12.4/compiler.34097967_0",
+    "elapsed_gpu_seconds": 54.23,
+    "est_cost_usd_h100": 0.0651
+  }
+}
