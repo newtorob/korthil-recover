@@ -35,9 +35,10 @@ else
 endif
 
 test: $(BIN)/korthil-recover $(BIN)/korthil-recover-sanitize verify-deps
-	@rm -f /tmp/korthil_test_standalone.safetensors /tmp/korthil_test_lineage.safetensors
+	@rm -f /tmp/korthil_test_standalone.safetensors /tmp/korthil_test_lineage.safetensors /tmp/korthil_test_ulp_v3.safetensors
 	@PATH="" ./$(BIN)/korthil-recover-sanitize recover test_vectors/standalone.korthil /tmp/korthil_test_standalone.safetensors
 	@PATH="" ./$(BIN)/korthil-recover-sanitize recover --base test_vectors/base.safetensors test_vectors/lineage.korthil /tmp/korthil_test_lineage.safetensors
+	@PATH="" ./$(BIN)/korthil-recover-sanitize recover --base test_vectors/base.safetensors test_vectors/lineage_ulp_v3.korthil /tmp/korthil_test_ulp_v3.safetensors
 	@python3 -c 'import hashlib, pathlib; \
 	  s1 = hashlib.sha256(pathlib.Path("/tmp/korthil_test_standalone.safetensors").read_bytes()).hexdigest(); \
 	  e1 = pathlib.Path("test_vectors/standalone.sha256").read_text().strip(); \
@@ -45,8 +46,10 @@ test: $(BIN)/korthil-recover $(BIN)/korthil-recover-sanitize verify-deps
 	  s2 = hashlib.sha256(pathlib.Path("/tmp/korthil_test_lineage.safetensors").read_bytes()).hexdigest(); \
 	  e2 = pathlib.Path("test_vectors/lineage.sha256").read_text().strip(); \
 	  assert s2 == e2, f"lineage mismatch: {s2} != {e2}"; \
-	  print("PASS: standalone SP-WIN3 v2 and --base lineage SHA-256 recovery exact under ASan+UBSan and PATH=\"\"")'
-	@rm -f /tmp/korthil_test_standalone.safetensors /tmp/korthil_test_lineage.safetensors
+	  s3 = hashlib.sha256(pathlib.Path("/tmp/korthil_test_ulp_v3.safetensors").read_bytes()).hexdigest(); \
+	  assert s3 == e2, f"ulp_v3 mismatch: {s3} != {e2}"; \
+	  print("PASS: standalone SP-WIN3 v2, --base lineage FRC v2, and --base lineage ULP v3 SHA-256 recovery exact under ASan+UBSan and PATH=\"\"")'
+	@rm -f /tmp/korthil_test_standalone.safetensors /tmp/korthil_test_lineage.safetensors /tmp/korthil_test_ulp_v3.safetensors
 
 clean:
 	rm -rf $(BIN)

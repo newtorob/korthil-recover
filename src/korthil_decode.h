@@ -16,6 +16,7 @@ enum SegType : uint8_t {
     SEG_SPWIN3_V2      = 1,
     SEG_LINEAGE_FRC_V2 = 2,
     SEG_EXP_SM_RC      = 3,
+    SEG_LINEAGE_ULP_V3 = 4,
 };
 
 enum ArchiveFlags : uint8_t {
@@ -26,6 +27,11 @@ enum ArchiveFlags : uint8_t {
 static constexpr uint64_t MaxTotalBytes = 64ULL << 30;
 static constexpr uint32_t MaxSegments   = 65536U;
 static constexpr uint32_t RC_TOT        = 16384U;
+static constexpr uint32_t RANS_TOT      = 4096U;
+static constexpr uint32_t RANS_BITS     = 12U;
+static constexpr uint32_t RANS_L        = 1U << 15;
+static constexpr uint32_t ULP_ZRUN_NSYM = 28U;
+static constexpr uint32_t ULP_DELTA_NSYM = 83U;
 static constexpr int      FRC_QMAX      = 31;
 static constexpr int      FRC_NSYM      = 2 * FRC_QMAX + 3;
 
@@ -220,6 +226,158 @@ static Bytes decode_lineage_frc_v2(const uint8_t* par, size_t plen, const uint8_
             out[2 * i] = uint8_t(wt); out[2 * i + 1] = uint8_t(wt >> 8);
         }
     }
+    return out;
+}
+
+struct RansFreqTable {
+    uint32_t nsym = 0;
+    std::vector<uint16_t> freq, cdf;
+    std::vector<uint8_t>  lut;
+    void deserialize(const uint8_t* p, size_t n, size_t& pos, uint32_t ns) {
+        nsym = ns; freq.assign(ns, 0); cdf.assign(ns + 1, 0);
+        uint16_t nz = g16(p, n, pos);
+        require(nz >= 1 && nz <= ns, "Bad RansFreqTable nz");
+        uint32_t acc = 0;
+        for (uint16_t k = 0; k < nz; ++k) {
+            uint8_t s = g8(p, n, pos);
+            uint16_t f = g16(p, n, pos);
+            require(s < ns && f > 0 && freq[s] == 0, "Bad RansFreqTable entry");
+            freq[s] = f; acc += f;
+        }
+        require(acc == RANS_TOT, "RansFreqTable sum mismatch");
+        acc = 0; lut.resize(RANS_TOT);
+        for (uint32_t i = 0; i < ns; ++i) {
+            cdf[i] = uint16_t(acc);
+            if (freq[i]) std::memset(lut.data() + acc, uint8_t(i), freq[i]);
+            acc += freq[i];
+        }
+        cdf[ns] = uint16_t(acc);
+    }
+};
+
+struct RansDec {
+    const uint16_t* ptr = nullptr;
+    uint32_t len = 0, pos = 0, state = 0;
+    RansDec(const uint16_t* p, uint32_t n_words) : ptr(p), len(n_words) {
+        require(n_words >= 2U, "RansDec short stream");
+        state = (uint32_t(p[0]) << 16) | uint32_t(p[1]);
+        pos = 2;
+    }
+    inline uint16_t get_word() { return (pos < len) ? ptr[pos++] : 0U; }
+    inline uint32_t get_sym(const RansFreqTable& tab) {
+        uint32_t slot = state & (RANS_TOT - 1U);
+        uint32_t s = tab.lut[slot];
+        state = uint32_t(tab.freq[s]) * (state >> RANS_BITS) + (slot - uint32_t(tab.cdf[s]));
+        if (state < RANS_L) state = (state << 16) | uint32_t(get_word());
+        return s;
+    }
+    inline uint32_t get_bits(uint32_t bits) {
+        if (bits == 0U) return 0U;
+        uint32_t val = state & ((1U << bits) - 1U);
+        state >>= bits;
+        if (state < RANS_L) state = (state << 16) | uint32_t(get_word());
+        return val;
+    }
+};
+
+static inline void decode_ulp_v3_stripe(const uint8_t* sp, size_t slen,
+                                        const uint8_t* base_raw, uint8_t* out_raw,
+                                        uint32_t expected_count) {
+    size_t pos = 0;
+    uint32_t count = g32(sp, slen, pos);
+    require(count == expected_count && count > 0U, "ULP v3 stripe count mismatch");
+    uint8_t all_zero = g8(sp, slen, pos);
+    if (all_zero == 1U) {
+        require(pos == slen, "ULP v3 all_zero trailing bytes");
+        std::memcpy(out_raw, base_raw, size_t(count) * 2);
+        return;
+    }
+    require(all_zero == 0U, "ULP v3 bad all_zero flag");
+    RansFreqTable ztab, dtab;
+    ztab.deserialize(sp, slen, pos, ULP_ZRUN_NSYM);
+    dtab.deserialize(sp, slen, pos, ULP_DELTA_NSYM);
+    uint32_t n_words = g32(sp, slen, pos);
+    require(n_words >= 2U && pos + size_t(n_words) * 2 == slen, "ULP v3 words size mismatch");
+
+    std::vector<uint16_t> wbuf;
+    const uint16_t* wptr = nullptr;
+    if ((reinterpret_cast<uintptr_t>(sp + pos) & 1U) == 0U) {
+        wptr = reinterpret_cast<const uint16_t*>(sp + pos);
+    } else {
+        wbuf.resize(n_words);
+        std::memcpy(wbuf.data(), sp + pos, size_t(n_words) * 2);
+        wptr = wbuf.data();
+    }
+    RansDec dec(wptr, n_words);
+
+    uint32_t i = 0;
+    while (i < count) {
+        uint32_t zs = dec.get_sym(ztab);
+        if (zs == 27U) {
+            require(count - i >= 32768U, "ULP v3 zrun32k OOB");
+            std::memcpy(out_raw + size_t(i) * 2, base_raw + size_t(i) * 2, 32768U * 2);
+            i += 32768U;
+            continue;
+        }
+        uint32_t run = (zs < 16U) ? zs : ((1U << (zs - 12U)) + dec.get_bits(zs - 12U));
+        require(run <= count - i, "ULP v3 zrun OOB");
+        if (run > 0U) {
+            std::memcpy(out_raw + size_t(i) * 2, base_raw + size_t(i) * 2, size_t(run) * 2);
+            i += run;
+        }
+        if (i == count) break;
+
+        uint32_t ds = dec.get_sym(dtab);
+        int16_t d = 0;
+        if (ds < 31U) d = int16_t(ds + 1U);
+        else if (ds < 62U) d = int16_t(-int32_t(ds - 30U));
+        else if (ds < 82U) {
+            uint32_t off = ds - 62U;
+            uint32_t k = 5U + (off >> 1);
+            uint32_t mag = (1U << k) + dec.get_bits(k);
+            d = (off & 1U) ? int16_t(-int32_t(mag)) : int16_t(mag);
+        } else {
+            require(ds == 82U, "ULP v3 bad dsym");
+            d = int16_t(-32768);
+        }
+        uint16_t wb = uint16_t(base_raw[size_t(i) * 2]) | (uint16_t(base_raw[size_t(i) * 2 + 1]) << 8);
+        uint16_t wt = ord16_to_bf16(uint16_t(bf16_to_ord16(wb) + uint16_t(d)));
+        out_raw[size_t(i) * 2]     = uint8_t(wt);
+        out_raw[size_t(i) * 2 + 1] = uint8_t(wt >> 8);
+        ++i;
+    }
+}
+
+static Bytes decode_lineage_ulp_v3(const uint8_t* par, size_t plen, const uint8_t* base_raw, uint64_t expected_orig) {
+    require((expected_orig & 1ULL) == 0 && base_raw != nullptr, "ULP v3 bad args");
+    uint64_t expected_n = expected_orig / 2ULL;
+    size_t pos = 0;
+    require(g8(par, plen, pos) == 0U, "ULP v3 unsupported flags");
+    uint64_t n_elems = g64(par, plen, pos);
+    require(n_elems == expected_n && n_elems > 0ULL, "ULP v3 n_elems mismatch");
+    uint32_t n_stripes = g32(par, plen, pos);
+    require(n_stripes >= 1U && n_stripes <= 65536U, "ULP v3 bad n_stripes");
+    require(plen - pos >= size_t(n_stripes) * 4, "ULP v3 truncated lens");
+    std::vector<uint32_t> slens(n_stripes);
+    uint64_t total_sl = 0;
+    for (uint32_t s = 0; s < n_stripes; ++s) {
+        slens[s] = g32(par, plen, pos);
+        require(slens[s] >= 5U, "ULP v3 short stripe");
+        total_sl += slens[s];
+    }
+    require(pos + total_sl == plen, "ULP v3 payload length mismatch");
+    Bytes out(static_cast<size_t>(expected_orig));
+    uint64_t elem_cursor = 0;
+    for (uint32_t s = 0; s < n_stripes; ++s) {
+        const uint8_t* sp = par + pos;
+        size_t tp = 0;
+        uint32_t cnt = g32(sp, slens[s], tp);
+        require(cnt > 0U && elem_cursor <= n_elems && cnt <= n_elems - elem_cursor, "ULP v3 stripe overflow");
+        decode_ulp_v3_stripe(sp, slens[s], base_raw + elem_cursor * 2ULL, out.data() + elem_cursor * 2ULL, cnt);
+        elem_cursor += cnt;
+        pos += slens[s];
+    }
+    require(elem_cursor == n_elems, "ULP v3 stripe elem sum mismatch");
     return out;
 }
 
@@ -453,12 +611,14 @@ static void recover_korthil_file(const char* archive_path, const char* output_pa
             restored = decode_spwin3_v2_payload(payload.data(), payload.size(), ob);
         } else if (stype == SEG_EXP_SM_RC) {
             restored = decode_exp_sm_rc(payload.data(), payload.size(), ob);
-        } else if (stype == SEG_LINEAGE_FRC_V2) {
+        } else if (stype == SEG_LINEAGE_FRC_V2 || stype == SEG_LINEAGE_ULP_V3) {
             require(is_lineage, "Lineage segment in standalone archive");
             auto it = base_map.find(sname);
             require(it != base_map.end() && (it->second.end - it->second.begin) == ob, "Missing base tensor");
             const uint8_t* base_ptr = static_cast<const uint8_t*>(base_mapped) + base_ds + it->second.begin;
-            restored = decode_lineage_frc_v2(payload.data(), payload.size(), base_ptr, ob);
+            restored = (stype == SEG_LINEAGE_ULP_V3)
+                           ? decode_lineage_ulp_v3(payload.data(), payload.size(), base_ptr, ob)
+                           : decode_lineage_frc_v2(payload.data(), payload.size(), base_ptr, ob);
         } else {
             throw std::runtime_error("Unknown archive segment type");
         }

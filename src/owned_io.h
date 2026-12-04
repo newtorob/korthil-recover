@@ -15,6 +15,12 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <vector>
+#if defined(__aarch64__) && defined(__ARM_FEATURE_CRYPTO)
+#include <arm_neon.h>
+#elif defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+#include <cpuid.h>
+#include <immintrin.h>
+#endif
 
 using Bytes = std::vector<uint8_t>;
 static inline void require(bool ok, const char* msg) {
@@ -62,7 +68,7 @@ struct Sha256 {
         0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
         0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
         0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2};
-    void block(const uint8_t* data) {
+    void block_scalar(const uint8_t* data) {
         std::array<uint32_t, 64> w{};
         for (unsigned i = 0; i < 16; ++i)
             w[i] = (uint32_t(data[4*i]) << 24) | (uint32_t(data[4*i+1]) << 16) |
@@ -83,6 +89,91 @@ struct Sha256 {
         state[0]+=a; state[1]+=b; state[2]+=c; state[3]+=d;
         state[4]+=e; state[5]+=f; state[6]+=g; state[7]+=h;
     }
+#if defined(__aarch64__) && defined(__ARM_FEATURE_CRYPTO)
+    void block(const uint8_t* data) {
+        uint32x4_t abcd = vld1q_u32(state.data());
+        uint32x4_t efgh = vld1q_u32(state.data() + 4);
+        uint32x4_t s_abcd = abcd, s_efgh = efgh;
+        uint32x4_t m0 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(data + 0)));
+        uint32x4_t m1 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(data + 16)));
+        uint32x4_t m2 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(data + 32)));
+        uint32x4_t m3 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(data + 48)));
+        auto step4 = [&](uint32x4_t m, unsigned r) {
+            uint32x4_t wk = vaddq_u32(m, vld1q_u32(constants.data() + r));
+            uint32x4_t t = abcd;
+            abcd = vsha256hq_u32(abcd, efgh, wk);
+            efgh = vsha256h2q_u32(efgh, t, wk);
+        };
+        auto sched = [](uint32x4_t& a, uint32x4_t b, uint32x4_t c, uint32x4_t d) {
+            a = vsha256su1q_u32(vsha256su0q_u32(a, b), c, d);
+        };
+        for (unsigned r = 0; r < 48; r += 16) {
+            step4(m0, r + 0);  sched(m0, m1, m2, m3);
+            step4(m1, r + 4);  sched(m1, m2, m3, m0);
+            step4(m2, r + 8);  sched(m2, m3, m0, m1);
+            step4(m3, r + 12); sched(m3, m0, m1, m2);
+        }
+        step4(m0, 48); step4(m1, 52); step4(m2, 56); step4(m3, 60);
+        vst1q_u32(state.data(), vaddq_u32(abcd, s_abcd));
+        vst1q_u32(state.data() + 4, vaddq_u32(efgh, s_efgh));
+    }
+#elif defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+    static bool cpu_has_shani() {
+        static const bool ok = []() {
+            unsigned eax = 0, ebx = 0, ecx = 0, edx = 0;
+            if (__get_cpuid_max(0, nullptr) < 7) return false;
+            __cpuid_count(7, 0, eax, ebx, ecx, edx);
+            return (ebx & (1U << 29)) != 0U;
+        }();
+        return ok;
+    }
+    __attribute__((target("sha,sse4.1")))
+    static void blocks_shani(uint32_t st[8], const uint8_t* data, size_t nblocks) {
+        const __m128i shuf = _mm_set_epi64x(0x0c0d0e0f08090a0bULL, 0x0405060700010203ULL);
+        __m128i s0 = _mm_set_epi32(int(st[0]), int(st[1]), int(st[4]), int(st[5]));
+        __m128i s1 = _mm_set_epi32(int(st[2]), int(st[3]), int(st[6]), int(st[7]));
+#define KORTHIL_SHA_RND4(M, R) do { \
+            __m128i wk = _mm_add_epi32((M), _mm_loadu_si128(reinterpret_cast<const __m128i*>(constants.data() + (R)))); \
+            s1 = _mm_sha256rnds2_epu32(s1, s0, wk); \
+            wk = _mm_shuffle_epi32(wk, 0x0E); \
+            s0 = _mm_sha256rnds2_epu32(s0, s1, wk); \
+        } while (0)
+#define KORTHIL_SHA_SCHED(A, B, C, D) do { \
+            (A) = _mm_sha256msg1_epu32((A), (B)); \
+            (A) = _mm_add_epi32((A), _mm_alignr_epi8((D), (C), 4)); \
+            (A) = _mm_sha256msg2_epu32((A), (D)); \
+        } while (0)
+        for (size_t bi = 0; bi < nblocks; ++bi, data += 64) {
+            __m128i save0 = s0, save1 = s1;
+            __m128i m0 = _mm_shuffle_epi8(_mm_loadu_si128(reinterpret_cast<const __m128i*>(data + 0)),  shuf);
+            __m128i m1 = _mm_shuffle_epi8(_mm_loadu_si128(reinterpret_cast<const __m128i*>(data + 16)), shuf);
+            __m128i m2 = _mm_shuffle_epi8(_mm_loadu_si128(reinterpret_cast<const __m128i*>(data + 32)), shuf);
+            __m128i m3 = _mm_shuffle_epi8(_mm_loadu_si128(reinterpret_cast<const __m128i*>(data + 48)), shuf);
+            for (unsigned r = 0; r < 48; r += 16) {
+                KORTHIL_SHA_RND4(m0, r + 0);  KORTHIL_SHA_SCHED(m0, m1, m2, m3);
+                KORTHIL_SHA_RND4(m1, r + 4);  KORTHIL_SHA_SCHED(m1, m2, m3, m0);
+                KORTHIL_SHA_RND4(m2, r + 8);  KORTHIL_SHA_SCHED(m2, m3, m0, m1);
+                KORTHIL_SHA_RND4(m3, r + 12); KORTHIL_SHA_SCHED(m3, m0, m1, m2);
+            }
+            KORTHIL_SHA_RND4(m0, 48); KORTHIL_SHA_RND4(m1, 52); KORTHIL_SHA_RND4(m2, 56); KORTHIL_SHA_RND4(m3, 60);
+            s0 = _mm_add_epi32(s0, save0);
+            s1 = _mm_add_epi32(s1, save1);
+        }
+#undef KORTHIL_SHA_RND4
+#undef KORTHIL_SHA_SCHED
+        alignas(16) uint32_t t0[4], t1[4];
+        _mm_store_si128(reinterpret_cast<__m128i*>(t0), s0);
+        _mm_store_si128(reinterpret_cast<__m128i*>(t1), s1);
+        st[0] = t0[3]; st[1] = t0[2]; st[2] = t1[3]; st[3] = t1[2];
+        st[4] = t0[1]; st[5] = t0[0]; st[6] = t1[1]; st[7] = t1[0];
+    }
+    void block(const uint8_t* data) {
+        if (cpu_has_shani()) blocks_shani(state.data(), data, 1);
+        else block_scalar(data);
+    }
+#else
+    void block(const uint8_t* data) { block_scalar(data); }
+#endif
     void update(const uint8_t* data, size_t length) {
         bytes += length;
         if (used) {
@@ -91,6 +182,14 @@ struct Sha256 {
             used += n; data += n; length -= n;
             if (used == 64) { block(buffer.data()); used = 0; }
         }
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+        if (length >= 64 && cpu_has_shani()) {
+            size_t nb = length >> 6;
+            blocks_shani(state.data(), data, nb);
+            data += nb * 64;
+            length &= 63;
+        }
+#endif
         while (length >= 64) { block(data); data += 64; length -= 64; }
         if (length) { std::memcpy(buffer.data(), data, length); used = length; }
     }

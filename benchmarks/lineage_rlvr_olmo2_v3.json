@@ -1,0 +1,244 @@
+{
+  "host": "newtorob (Ubuntu 22.04 x86_64, Intel Core i7-13700K 16C/24T, SHA-NI)",
+  "codec": "Korthil SEG_LINEAGE_ULP_V3 (Striped 262K Zero-Run + Signed-ULP ord16 16-bit rANS + Hardware SHA-NI)",
+  "korthil_recover_linux_bytes": 51512,
+  "benchmarks": [
+    {
+      "model": "allenai/OLMo-2-0425-1B-Instruct",
+      "pair": "step_200 -> step_400 (200 RLVR steps, early)",
+      "shards": 1,
+      "orig_bytes": 2969854224,
+      "korthil_v3": {
+        "archive_bytes": 167687307,
+        "saved_bytes": 2802166917,
+        "saved_pct": 94.3537,
+        "bpw": 0.9034,
+        "ratio_x": 17.711,
+        "pack_seconds_24t": 1.478,
+        "pack_gbps_24t": 2.009,
+        "recover_seconds_24t": 3.554,
+        "recover_gbps_24t": 0.836,
+        "all_sha256_exact": true,
+        "os_recover_1t": {
+          "shard": "model.safetensors",
+          "orig_bytes": 2969854224,
+          "path_empty_exact": true,
+          "sha256": "e46b3f36558c6507a7e38ba33f6053a5933430781e73e0a50491a3ec910a7f8b",
+          "recover_seconds_1t": 11.515,
+          "gbps_1t": 0.258
+        }
+      },
+      "zstd_3_standalone": {
+        "method": "zstd_3_standalone",
+        "orig_bytes": 2969854224,
+        "archive_bytes": 2322698895,
+        "saved_pct": 21.7908,
+        "bpw": 12.5135,
+        "ratio_x": 1.279,
+        "wall_seconds": 1.054
+      },
+      "xor_zstd_3": {
+        "method": "xor_zstd_3",
+        "orig_bytes": 2969854224,
+        "archive_bytes": 351278896,
+        "saved_pct": 88.1718,
+        "bpw": 1.8925,
+        "ratio_x": 8.454,
+        "wall_seconds": 4.303
+      },
+      "xor_zstd_19": {
+        "method": "xor_zstd_19",
+        "orig_bytes": 2969854224,
+        "archive_bytes": 267990283,
+        "saved_pct": 90.9763,
+        "bpw": 1.4438,
+        "ratio_x": 11.082,
+        "wall_seconds": 67.118
+      },
+      "size_reduction_vs_xor_zstd3_pct": 52.26,
+      "size_reduction_vs_xor_zstd19_pct": 37.43
+    },
+    {
+      "model": "allenai/OLMo-2-0425-1B-Instruct",
+      "pair": "step_2400 -> step_2600 (200 RLVR steps, late)",
+      "shards": 1,
+      "orig_bytes": 2969854224,
+      "korthil_v3": {
+        "archive_bytes": 187731041,
+        "saved_bytes": 2782123183,
+        "saved_pct": 93.6788,
+        "bpw": 1.0114,
+        "ratio_x": 15.82,
+        "pack_seconds_24t": 1.332,
+        "pack_gbps_24t": 2.23,
+        "recover_seconds_24t": 3.56,
+        "recover_gbps_24t": 0.834,
+        "all_sha256_exact": true,
+        "os_recover_1t": null
+      },
+      "zstd_3_standalone": null,
+      "xor_zstd_3": {
+        "method": "xor_zstd_3",
+        "orig_bytes": 2969854224,
+        "archive_bytes": 397150915,
+        "saved_pct": 86.6273,
+        "bpw": 2.1396,
+        "ratio_x": 7.478,
+        "wall_seconds": 4.522
+      },
+      "xor_zstd_19": null,
+      "size_reduction_vs_xor_zstd3_pct": 52.73,
+      "size_reduction_vs_xor_zstd19_pct": null
+    },
+    {
+      "model": "allenai/OLMo-2-1124-7B-Instruct",
+      "pair": "step_60 -> step_120 (60 RLVR steps, early)",
+      "shards": 3,
+      "orig_bytes": 14597276128,
+      "korthil_v3": {
+        "archive_bytes": 875932474,
+        "saved_bytes": 13721343654,
+        "saved_pct": 93.9993,
+        "bpw": 0.9601,
+        "ratio_x": 16.665,
+        "pack_seconds_24t": 32.428,
+        "pack_gbps_24t": 0.45,
+        "recover_seconds_24t": 18.561,
+        "recover_gbps_24t": 0.786,
+        "all_sha256_exact": true,
+        "os_recover_1t": null
+      },
+      "zstd_3_standalone": null,
+      "xor_zstd_3": {
+        "method": "xor_zstd_3",
+        "orig_bytes": 14597276128,
+        "archive_bytes": 1807944561,
+        "saved_pct": 87.6145,
+        "bpw": 1.9817,
+        "ratio_x": 8.074,
+        "wall_seconds": 71.642
+      },
+      "xor_zstd_19": null,
+      "size_reduction_vs_xor_zstd3_pct": 51.55,
+      "size_reduction_vs_xor_zstd19_pct": null
+    },
+    {
+      "model": "allenai/OLMo-2-1124-7B-Instruct",
+      "pair": "step_300 -> step_360 (60 RLVR steps, late)",
+      "shards": 3,
+      "orig_bytes": 14597276128,
+      "korthil_v3": {
+        "archive_bytes": 406742883,
+        "saved_bytes": 14190533245,
+        "saved_pct": 97.2136,
+        "bpw": 0.4458,
+        "ratio_x": 35.888,
+        "pack_seconds_24t": 6.483,
+        "pack_gbps_24t": 2.251,
+        "recover_seconds_24t": 40.34,
+        "recover_gbps_24t": 0.362,
+        "all_sha256_exact": true,
+        "os_recover_1t": {
+          "shard": "model-00001-of-00003.safetensors",
+          "orig_bytes": 4970591184,
+          "path_empty_exact": true,
+          "sha256": "f91d23edf6df5271aea3b61f9ec23dedba5bcc6a3fde7d5dbd1d9deed956335d",
+          "recover_seconds_1t": 38.463,
+          "gbps_1t": 0.129
+        }
+      },
+      "zstd_3_standalone": {
+        "method": "zstd_3_standalone",
+        "orig_bytes": 14597276128,
+        "archive_bytes": 11425263447,
+        "saved_pct": 21.7302,
+        "bpw": 12.5232,
+        "ratio_x": 1.278,
+        "wall_seconds": 21.98
+      },
+      "xor_zstd_3": {
+        "method": "xor_zstd_3",
+        "orig_bytes": 14597276128,
+        "archive_bytes": 864429131,
+        "saved_pct": 94.0781,
+        "bpw": 0.9475,
+        "ratio_x": 16.887,
+        "wall_seconds": 29.251
+      },
+      "xor_zstd_19": null,
+      "size_reduction_vs_xor_zstd3_pct": 52.95,
+      "size_reduction_vs_xor_zstd19_pct": null
+    },
+    {
+      "model": "allenai/OLMo-2-1124-7B-Instruct",
+      "pair": "step_60 -> step_360 (300 RLVR steps, full span)",
+      "shards": 3,
+      "orig_bytes": 14597276128,
+      "korthil_v3": {
+        "archive_bytes": 1128412067,
+        "saved_bytes": 13468864061,
+        "saved_pct": 92.2697,
+        "bpw": 1.2369,
+        "ratio_x": 12.936,
+        "pack_seconds_24t": 33.825,
+        "pack_gbps_24t": 0.432,
+        "recover_seconds_24t": 56.846,
+        "recover_gbps_24t": 0.257,
+        "all_sha256_exact": true,
+        "os_recover_1t": null
+      },
+      "zstd_3_standalone": null,
+      "xor_zstd_3": {
+        "method": "xor_zstd_3",
+        "orig_bytes": 14597276128,
+        "archive_bytes": 2275755969,
+        "saved_pct": 84.4097,
+        "bpw": 2.4944,
+        "ratio_x": 6.414,
+        "wall_seconds": 36.153
+      },
+      "xor_zstd_19": null,
+      "size_reduction_vs_xor_zstd3_pct": 50.42,
+      "size_reduction_vs_xor_zstd19_pct": null
+    },
+    {
+      "model": "Qwen/Qwen2.5-7B -> Qwen/Qwen2.5-7B-Instruct",
+      "pair": "Full SFT+DPO+RL Fine-Tune (4 shards, 15.23 GB)",
+      "shards": 4,
+      "orig_bytes": 15231271888,
+      "korthil_v3": {
+        "archive_bytes": 4729499379,
+        "saved_bytes": 10501772509,
+        "saved_pct": 68.9488,
+        "bpw": 4.9682,
+        "ratio_x": 3.22,
+        "pack_seconds_24t": 392.735,
+        "pack_gbps_24t": 0.039,
+        "recover_seconds_24t": 74.725,
+        "recover_gbps_24t": 0.204,
+        "all_sha256_exact": true,
+        "os_recover_1t": {
+          "shard": "model-00001-of-00004.safetensors",
+          "orig_bytes": 3945441440,
+          "path_empty_exact": true,
+          "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+          "recover_seconds_1t": 65.901,
+          "gbps_1t": 0.06
+        }
+      },
+      "zstd_3_standalone": null,
+      "xor_zstd_3": {
+        "method": "xor_zstd_3",
+        "orig_bytes": 15231271888,
+        "archive_bytes": 7573762663,
+        "saved_pct": 50.2749,
+        "bpw": 7.956,
+        "ratio_x": 2.011,
+        "wall_seconds": 41.389
+      },
+      "xor_zstd_19": null,
+      "size_reduction_vs_xor_zstd3_pct": 37.55,
+      "size_reduction_vs_xor_zstd19_pct": null
+    }
+  ]
+}
