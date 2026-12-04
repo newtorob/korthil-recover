@@ -1,0 +1,122 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "sm_arch": 90,
+  "v4ss_supported": true,
+  "exhaustive_65536_bit_exact": true,
+  "benchmarks": [
+    {
+      "label": "OLMo-2-1124-7B-Instruct RLVR (step_300 -> step_360)",
+      "total_params": 7298617344,
+      "delta_pack": {
+        "raw_model_bytes": 14597234688,
+        "compressed_bytes": 461818288,
+        "saved_pct": 96.83626181348137,
+        "compression_ratio": 31.60817808063937,
+        "bits_per_weight": 0.5061981098429812,
+        "n_tensors_total": 355,
+        "n_identical": 17,
+        "n_ulp": 226,
+        "n_raw_fallback": 112,
+        "n_chunks": 8,
+        "encode_seconds": 8.530581956999995,
+        "n_sparse_tensors": 226,
+        "n_dense_tensors": 0
+      },
+      "raw_pinned_pcie_h2d": {
+        "median_ms": 265.847,
+        "runs_ms": [
+          265.458,
+          265.847,
+          266.3,
+          265.33,
+          266.109
+        ],
+        "pcie_gbps": 54.91
+      },
+      "mode_a_raw_bf16_hotswap": {
+        "median_ms": 52.099,
+        "runs_ms": [
+          52.099,
+          52.063,
+          52.313
+        ],
+        "speedup_vs_raw_pcie": 5.1,
+        "effective_model_gbps": 280.18,
+        "wire_pcie_gbps": 8.86,
+        "gpu_only_decode_median_ms": 51.19,
+        "gpu_only_effective_gbps": 285.16,
+        "bit_mismatches": 0,
+        "tokens_64_exact": true,
+        "sample_output": "To solve this problem, we need to determine the average speed of the train in miles per hour (mph). The average speed is calculated by dividing the total distance traveled by the total time taken.\n\n**Step 1: Convert the "
+      },
+      "mode_b_v4ss_compressed_hotswap": {
+        "swap_ms": 803.527,
+        "layers_v4ss_repacked": 225,
+        "raw_model_hbm_gb": 15.521,
+        "compressed_hbm_before_gb": 11.412,
+        "compressed_hbm_peak_during_swap_gb": 22.033,
+        "compressed_hbm_after_gb": 11.412,
+        "linear_saved_pct": 29.84,
+        "bit_mismatches": 0,
+        "tokens_64_exact": true
+      }
+    },
+    {
+      "label": "Qwen2.5-7B Base -> Qwen2.5-7B-Instruct (Full SFT+DPO+RL)",
+      "total_params": 7615616512,
+      "delta_pack": {
+        "raw_model_bytes": 15231233024,
+        "compressed_bytes": 5685244656,
+        "saved_pct": 62.67377272055581,
+        "compression_ratio": 2.6790813668723144,
+        "bits_per_weight": 5.9721963647110705,
+        "n_tensors_total": 339,
+        "n_identical": 2,
+        "n_ulp": 199,
+        "n_raw_fallback": 138,
+        "n_chunks": 44,
+        "encode_seconds": 22.409960941999998,
+        "n_sparse_tensors": 0,
+        "n_dense_tensors": 199
+      },
+      "raw_pinned_pcie_h2d": {
+        "median_ms": 279.438,
+        "runs_ms": [
+          278.687,
+          279.438,
+          279.611,
+          280.431,
+          278.306
+        ],
+        "pcie_gbps": 54.51
+      },
+      "mode_a_raw_bf16_hotswap": {
+        "median_ms": 105.188,
+        "runs_ms": [
+          105.214,
+          105.188,
+          105.16
+        ],
+        "speedup_vs_raw_pcie": 2.66,
+        "effective_model_gbps": 144.8,
+        "wire_pcie_gbps": 54.05,
+        "gpu_only_decode_median_ms": 54.086,
+        "gpu_only_effective_gbps": 281.61,
+        "bit_mismatches": 0,
+        "tokens_64_exact": true,
+        "sample_output": "Bit-exact delta compression reduces the amount of data that needs to be transferred over PCIe by only sending the differences between consecutive model states, which is particularly effective in multi-tenant LLM serving "
+      },
+      "mode_b_v4ss_compressed_hotswap": {
+        "swap_ms": 823.606,
+        "layers_v4ss_repacked": 197,
+        "raw_model_hbm_gb": 16.933,
+        "compressed_hbm_before_gb": 12.745,
+        "compressed_hbm_peak_during_swap_gb": 24.751,
+        "compressed_hbm_after_gb": 12.745,
+        "linear_saved_pct": 29.62,
+        "bit_mismatches": 0,
+        "tokens_64_exact": false
+      }
+    }
+  ]
+}
