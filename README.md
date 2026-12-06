@@ -44,6 +44,7 @@ Raw JSON outputs captured on NVIDIA H100 80GB HBM3 SXM5 (`sm_90`, `3,350 GB/s` b
 
 | Workload | Hardware | Size / Memory | Speed / Throughput | Proof | Ledger |
 | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`Qwen/Qwen2.5-72B-Instruct`** (live unmodified **`vLLM 0.7.3` `TP=2`**, `--quantization korthil_bf16`) | **2x NVIDIA H100 80GB HBM3 (`sm_90a`)** | **`67.72 -> 48.42 GiB/GPU` (`-41.5 GB` total HBM freed)** | **Stock `0.90` crashes (`1,344` KV tok, `0.16x` 8K); Korthil `0.90` gets `127,760` KV tok (`15.60x` 8K, `4.68x` vs `0.95` stretch `27,296`)**, **`1.87x`** on `16x5.3K` (`117.1 vs 62.5 tok/s`), **`1.20x`** `B=1` (`33.7 tok/s`), **`1.16x`** `B=8` (`250.9 tok/s`), **`1.004x`** `B=32`, `0.93x` `B=64` | **`0` bit diffs across all 80 layers**, `2/3` chat prompts `64/64` exact | `benchmarks/h100_vllm_qwen72b_2xh100.json` |
 | **`Llama-3-70B gate_up_proj`** (`57344x8192`, `Korthil V4-SS` WGMMA vs cuBLASLt) | **NVIDIA H100 80GB HBM3 (`sm_90a`)** | **`939.5 -> 659.7 MB` (`-29.78%` HBM, `11.24 bpw`)** | **`4,061.3 GB/s` eff (`1.35x` B=1, `1.33x` B=2..4 vs `3,054 GB/s` cuBLASLt, >`3,350 GB/s` bus `B=1..16`; `1.23x` B=16, `1.07x` B=32, `0.96x` B=64)** | `11/11` + **`0/65,536` bit diffs**, `0` spills, `HGMMA` SASS, `cos=1.0` | `benchmarks/h100_v4_wgmma_benchmark.json` |
 | **`Llama-3-70B TP1` / `TP4` / `8B` / `Qwen-7B`** (full layer blocks, `V4-SS`) | **NVIDIA H100 80GB HBM3 (`sm_90a`)** | **`-29.77%` HBM** (`1,711 -> 1,202 MB` on 70B) | **`3,774.2 GB/s` (`1.34x` B=4, `1.20x` B=16, `1.03x` B=32 on 70B TP1); `1.22x` on TP4; `1.19x` on Llama-8B & Qwen-7B (all win `B=1..16`)** | `HGMMA.64x{8,16,32,64}x16` SASS, `0` spills, `cos>=0.999996` | `benchmarks/h100_v4_wgmma_benchmark.json` |
 | **`Amazon-FMR/Ergo-bf16`** (1.1T MoE, real Layer 0 + 256-expert Layer 30, `V4-SS`) | **NVIDIA H100 80GB HBM3 (`sm_90a`)** | **`34.93 -> 24.69 GB` (`-29.33%`, `11.31 bpw`)**; L0 **`-29.55%`**; `Ergo-dspark` **`-28.56%`** (`0` skipped); projects **`-649.9 GB`** off `2.22 TB` | Stacked 8 active MoE experts: **`3,821.6 GB/s` (`1.30x` vs `2,952 GB/s` cuBLASLt, >3.35 TB/s `B=1..16`, wins `B=1..32`)**; L0 Dense: **`3,698.1 GB/s` (`1.35x`)**; `dspark` `lm_head`: **`3,275 GB/s` (`1.28x`, `B=1..32`)** | **`521/521` + `38/38` matrices bit-exact**, **`cos=1.000000`** | `benchmarks/h100_ergo_1p1t_v4_benchmark.json` |
@@ -66,6 +67,13 @@ Raw JSON outputs captured on NVIDIA H100 80GB HBM3 SXM5 (`sm_90`, `3,350 GB/s` b
 
 ---
 
-## Commercial / Early Access
+## Self-Serve Evaluation Wheel & Commercial Pilots
 
-To evaluate the closed-source Korthil GPU engine (`korthil-pack`, Metal 3, CUDA, PyTorch `libkorthil_cuda.so`, and `CKV6 v2` prefix-cache codecs) for inference serving or enterprise checkpoint fleets, email **[hello@korthil.com](mailto:hello@korthil.com?subject=Korthil%20Engine%20Early%20Access)** or visit **[korthil.com](https://korthil.com)**.
+Test the compiled multi-arch Korthil CUDA wheel (`sm_75` through `sm_90a`, zero source code exposed, evaluation license) on your own NVIDIA GPU in 60 seconds:
+
+```bash
+pip install --extra-index-url https://korthil.com/simple korthil
+korthil doctor && korthil bench
+```
+
+For 30-day design partner pilots or commercial production licenses (70B/72B `TP=2` vLLM, 1T MoE, RLVR weight-sync, `CKV6 v2`), email **[hello@korthil.com](mailto:hello@korthil.com?subject=Korthil%2030-Day%20Design%20Partner%20Pilot)** or visit **[korthil.com](https://korthil.com)**.

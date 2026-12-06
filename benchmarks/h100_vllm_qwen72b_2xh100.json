@@ -1,0 +1,175 @@
+{
+  "model": "Qwen/Qwen2.5-72B-Instruct",
+  "gpus": [
+    "NVIDIA H100 80GB HBM3, 81559 MiB",
+    "NVIDIA H100 80GB HBM3, 81559 MiB"
+  ],
+  "vllm_version": "0.7.3",
+  "tensor_parallel_size": 2,
+  "elapsed_2xh100_seconds": 307.5,
+  "stock_vllm_util_090": {
+    "mode": "stock",
+    "model": "/hf_cache/qwen25_72b_instruct",
+    "tp": 2,
+    "max_model_len": 8192,
+    "gpu_memory_utilization": 0.9,
+    "status": "failed",
+    "error": "ValueError: The model's max seq len (8192) is larger than the maximum number of tokens that can be stored in KV cache (1344). Try increasing `gpu_memory_utilization` or decreasing `max_model_len` when initializing the engine.",
+    "vllm_logged_weight_gb_per_gpu": 67.7221,
+    "vllm_logged_max_concurrency": 0.16
+  },
+  "stock_vllm_util_095": {
+    "mode": "stock",
+    "model": "/hf_cache/qwen25_72b_instruct",
+    "tp": 2,
+    "max_model_len": 8192,
+    "gpu_memory_utilization": 0.95,
+    "status": "ok",
+    "load_seconds": 54.51,
+    "num_gpu_blocks": 1706,
+    "block_size": 16,
+    "kv_cache_token_capacity": 27296,
+    "max_concurrency_at_max_len": 3.33,
+    "parity_texts": [
+      "Lossless BF16 weight compression reduces the memory footprint of large language models (LLMs), allowing more parameters to fit into the high-speed memory of H100 GPUs. This reduction in memory usage minimizes the need for slower off-chip memory access, thereby accelerating the decoding process. Additionally, the compressed weights",
+      "Certainly! Below is a Python function `binary_search` that performs a binary search on a sorted list to find the index of a target value. If the target is not found, it returns -1.\n\n```python\ndef binary_search(arr, target):\n    \"\"\"\n    Perform a binary search on a sorted list to find",
+      "To compute \\( 17 \\times 23 + 19 \\) step by step, follow these steps:\n\n1. **Multiply 17 by 23:**\n   \\[\n   17 \\times 23 = 17 \\times (20 + 3) ="
+    ],
+    "batch_sweep": [
+      {
+        "batch_size": 1,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 128,
+        "elapsed_seconds": 4.579,
+        "aggregate_tok_per_sec": 27.95,
+        "per_user_tok_per_sec": 27.95
+      },
+      {
+        "batch_size": 8,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 1024,
+        "elapsed_seconds": 4.736,
+        "aggregate_tok_per_sec": 216.2,
+        "per_user_tok_per_sec": 27.03
+      },
+      {
+        "batch_size": 32,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 4096,
+        "elapsed_seconds": 5.102,
+        "aggregate_tok_per_sec": 802.9,
+        "per_user_tok_per_sec": 25.09
+      },
+      {
+        "batch_size": 64,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 8192,
+        "elapsed_seconds": 5.61,
+        "aggregate_tok_per_sec": 1460.22,
+        "per_user_tok_per_sec": 22.82
+      }
+    ],
+    "long_ctx_16x4k": {
+      "batch_size": 16,
+      "avg_prompt_tokens": 5276.4,
+      "total_prompt_tokens": 84422,
+      "total_generated_tokens": 2048,
+      "elapsed_seconds": 32.765,
+      "aggregate_gen_tok_per_sec": 62.51,
+      "total_tok_per_sec": 2639.1
+    },
+    "vllm_logged_weight_gb_per_gpu": 67.7221,
+    "vllm_logged_max_concurrency": 3.33
+  },
+  "stock_vllm_parity_1k": null,
+  "korthil_vllm_util_090": {
+    "mode": "korthil",
+    "model": "/hf_cache/qwen25_72b_instruct",
+    "tp": 2,
+    "max_model_len": 8192,
+    "gpu_memory_utilization": 0.9,
+    "status": "ok",
+    "load_seconds": 61.73,
+    "num_gpu_blocks": 7985,
+    "block_size": 16,
+    "kv_cache_token_capacity": 127760,
+    "max_concurrency_at_max_len": 15.6,
+    "parity_texts": [
+      "Lossless BF16 weight compression reduces the memory footprint of large language models (LLMs), allowing more parameters to fit into the high-speed memory of H100 GPUs. This reduction in memory usage minimizes the need for slower off-chip memory access, thereby accelerating the decoding process. Additionally, the compressed weights",
+      "Certainly! Below is a Python function `binary_search` that implements the binary search algorithm. This function takes a sorted list `arr` and a `target` value, and returns the index of the target in the list, or -1 if the target is not present.\n\n```python\ndef binary_search(arr, target",
+      "To compute \\( 17 \\times 23 + 19 \\) step by step, follow these steps:\n\n1. **Multiply 17 by 23:**\n   \\[\n   17 \\times 23 = 17 \\times (20 + 3) ="
+    ],
+    "batch_sweep": [
+      {
+        "batch_size": 1,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 128,
+        "elapsed_seconds": 3.801,
+        "aggregate_tok_per_sec": 33.67,
+        "per_user_tok_per_sec": 33.67
+      },
+      {
+        "batch_size": 8,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 1024,
+        "elapsed_seconds": 4.081,
+        "aggregate_tok_per_sec": 250.94,
+        "per_user_tok_per_sec": 31.37
+      },
+      {
+        "batch_size": 32,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 4096,
+        "elapsed_seconds": 5.084,
+        "aggregate_tok_per_sec": 805.73,
+        "per_user_tok_per_sec": 25.18
+      },
+      {
+        "batch_size": 64,
+        "out_tokens_per_req": 128,
+        "total_generated_tokens": 8192,
+        "elapsed_seconds": 6.024,
+        "aggregate_tok_per_sec": 1359.83,
+        "per_user_tok_per_sec": 21.25
+      }
+    ],
+    "long_ctx_16x4k": {
+      "batch_size": 16,
+      "avg_prompt_tokens": 5276.4,
+      "total_prompt_tokens": 84422,
+      "total_generated_tokens": 2048,
+      "elapsed_seconds": 17.486,
+      "aggregate_gen_tok_per_sec": 117.12,
+      "total_tok_per_sec": 4945.1
+    },
+    "vllm_logged_weight_gb_per_gpu": 48.4169,
+    "vllm_logged_max_concurrency": 15.6
+  },
+  "parity_vs_stock": {
+    "available": true,
+    "prompts_tested": 3,
+    "prompts_exact_64": 2,
+    "total_exact_prefix_tokens": 140,
+    "total_compared_tokens": 192,
+    "per_prompt": [
+      {
+        "prompt_idx": 0,
+        "exact_prefix": 64,
+        "compared": 64,
+        "exact_all": true
+      },
+      {
+        "prompt_idx": 1,
+        "exact_prefix": 12,
+        "compared": 64,
+        "exact_all": false
+      },
+      {
+        "prompt_idx": 2,
+        "exact_prefix": 64,
+        "compared": 64,
+        "exact_all": true
+      }
+    ]
+  }
+}
