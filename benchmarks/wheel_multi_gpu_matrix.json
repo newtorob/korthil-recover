@@ -1,0 +1,384 @@
+{
+  "install_cmd": "pip install --extra-index-url https://korthil.com/simple korthil",
+  "wheel_url": "https://korthil.com/wheels/korthil-0.1.0-py3-none-manylinux_2_34_x86_64.whl",
+  "gpus_verified": [
+    {
+      "tag": "A100-80GB",
+      "doctor": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "sm_arch": 80,
+        "hbm_gb": 85.12,
+        "torch_version": "2.5.1+cu124",
+        "engine": "SP-WIN3 v3 Tensor Core (sm_80+)",
+        "vllm_plugin_available": false,
+        "weight_65536_diffs": 0,
+        "kv25_65536_diffs": 0,
+        "ulp_gpu_65536_diffs": 0,
+        "all_bit_exact": true
+      },
+      "bench": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "sm_arch": 80,
+        "hbm_gb": 85.12,
+        "torch_version": "2.5.1+cu124",
+        "engine": "SP-WIN3 v3 Tensor Core (sm_80+)",
+        "vllm_plugin_available": false,
+        "shape_name": "Llama-3-70B gate_up_proj (57344x8192)",
+        "M": 57344,
+        "K": 8192,
+        "raw_mb": 939.52,
+        "korthil_mb": 669.45,
+        "saved_pct": 28.75,
+        "bpw": 11.4,
+        "pack_ms": 133.5,
+        "bit_diffs": 0,
+        "batches": [
+          {
+            "B": 1,
+            "cublas_ms": 0.5563,
+            "korthil_ms": 0.4843,
+            "speedup": 1.149,
+            "cublas_gbps": 1688.9,
+            "korthil_eff_gbps": 1940.0,
+            "cosine": 0.999996
+          },
+          {
+            "B": 2,
+            "cublas_ms": 0.5694,
+            "korthil_ms": 0.4854,
+            "speedup": 1.173,
+            "cublas_gbps": 1649.9,
+            "korthil_eff_gbps": 1935.8,
+            "cosine": 0.999998
+          },
+          {
+            "B": 4,
+            "cublas_ms": 0.5714,
+            "korthil_ms": 0.4843,
+            "speedup": 1.18,
+            "cublas_gbps": 1644.1,
+            "korthil_eff_gbps": 1940.0,
+            "cosine": 0.999998
+          },
+          {
+            "B": 8,
+            "cublas_ms": 0.5789,
+            "korthil_ms": 0.4888,
+            "speedup": 1.184,
+            "cublas_gbps": 1623.0,
+            "korthil_eff_gbps": 1922.2,
+            "cosine": 0.999998
+          },
+          {
+            "B": 16,
+            "cublas_ms": 0.5895,
+            "korthil_ms": 0.5226,
+            "speedup": 1.128,
+            "cublas_gbps": 1593.9,
+            "korthil_eff_gbps": 1797.7,
+            "cosine": 0.999998
+          },
+          {
+            "B": 32,
+            "cublas_ms": 0.6142,
+            "korthil_ms": 0.5173,
+            "speedup": 1.187,
+            "cublas_gbps": 1529.7,
+            "korthil_eff_gbps": 1816.1,
+            "cosine": 1.0
+          }
+        ]
+      },
+      "hotswap": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA A100-SXM4-80GB",
+        "sm_arch": 80,
+        "hbm_gb": 85.12,
+        "torch_version": "2.5.1+cu124",
+        "engine": "SP-WIN3 v3 Tensor Core (sm_80+)",
+        "vllm_plugin_available": false,
+        "pcie_h2d_gbps": 26.36,
+        "cases": [
+          {
+            "case": "RLVR Sparse (5% changed, +/-1..2 ULP)",
+            "raw_mb": 256.0,
+            "wire_mb": 7.15,
+            "saved_pct": 97.21,
+            "raw_pcie_ms": 9.711,
+            "korthil_e2e_ms": 1.199,
+            "speedup_vs_pcie": 8.1,
+            "eff_swap_gbps": 213.5,
+            "encode_ms": 606.0,
+            "bit_diffs": 0
+          },
+          {
+            "case": "Full SFT+DPO Dense (85% changed, +/-1..8 ULP)",
+            "raw_mb": 256.0,
+            "wire_mb": 66.71,
+            "saved_pct": 73.94,
+            "raw_pcie_ms": 9.711,
+            "korthil_e2e_ms": 3.631,
+            "speedup_vs_pcie": 2.67,
+            "eff_swap_gbps": 70.5,
+            "encode_ms": 133.2,
+            "bit_diffs": 0
+          }
+        ]
+      }
+    },
+    {
+      "tag": "L40S",
+      "doctor": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA L40S",
+        "sm_arch": 89,
+        "hbm_gb": 47.72,
+        "torch_version": "2.5.1+cu124",
+        "engine": "SP-WIN3 v3 Tensor Core (sm_80+)",
+        "vllm_plugin_available": false,
+        "weight_65536_diffs": 0,
+        "kv25_65536_diffs": 0,
+        "ulp_gpu_65536_diffs": 0,
+        "all_bit_exact": true
+      },
+      "bench": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA L40S",
+        "sm_arch": 89,
+        "hbm_gb": 47.72,
+        "torch_version": "2.5.1+cu124",
+        "engine": "SP-WIN3 v3 Tensor Core (sm_80+)",
+        "vllm_plugin_available": false,
+        "shape_name": "Llama-3-70B gate_up_proj (57344x8192)",
+        "M": 57344,
+        "K": 8192,
+        "raw_mb": 939.52,
+        "korthil_mb": 669.45,
+        "saved_pct": 28.75,
+        "bpw": 11.4,
+        "pack_ms": 136.2,
+        "bit_diffs": 0,
+        "batches": [
+          {
+            "B": 1,
+            "cublas_ms": 1.2578,
+            "korthil_ms": 0.9948,
+            "speedup": 1.264,
+            "cublas_gbps": 747.0,
+            "korthil_eff_gbps": 944.4,
+            "cosine": 1.0
+          },
+          {
+            "B": 2,
+            "cublas_ms": 1.3422,
+            "korthil_ms": 0.9862,
+            "speedup": 1.361,
+            "cublas_gbps": 700.0,
+            "korthil_eff_gbps": 952.7,
+            "cosine": 1.0
+          },
+          {
+            "B": 4,
+            "cublas_ms": 1.3417,
+            "korthil_ms": 0.9984,
+            "speedup": 1.344,
+            "cublas_gbps": 700.2,
+            "korthil_eff_gbps": 941.0,
+            "cosine": 1.0
+          },
+          {
+            "B": 8,
+            "cublas_ms": 1.3501,
+            "korthil_ms": 1.0067,
+            "speedup": 1.341,
+            "cublas_gbps": 695.9,
+            "korthil_eff_gbps": 933.3,
+            "cosine": 1.0
+          },
+          {
+            "B": 16,
+            "cublas_ms": 1.3579,
+            "korthil_ms": 1.0357,
+            "speedup": 1.311,
+            "cublas_gbps": 691.9,
+            "korthil_eff_gbps": 907.1,
+            "cosine": 1.0
+          },
+          {
+            "B": 32,
+            "cublas_ms": 1.5713,
+            "korthil_ms": 1.0282,
+            "speedup": 1.528,
+            "cublas_gbps": 597.9,
+            "korthil_eff_gbps": 913.8,
+            "cosine": 1.0
+          }
+        ]
+      },
+      "hotswap": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA L40S",
+        "sm_arch": 89,
+        "hbm_gb": 47.72,
+        "torch_version": "2.5.1+cu124",
+        "engine": "SP-WIN3 v3 Tensor Core (sm_80+)",
+        "vllm_plugin_available": false,
+        "pcie_h2d_gbps": 25.18,
+        "cases": [
+          {
+            "case": "RLVR Sparse (5% changed, +/-1..2 ULP)",
+            "raw_mb": 256.0,
+            "wire_mb": 7.15,
+            "saved_pct": 97.21,
+            "raw_pcie_ms": 10.168,
+            "korthil_e2e_ms": 1.618,
+            "speedup_vs_pcie": 6.28,
+            "eff_swap_gbps": 158.2,
+            "encode_ms": 592.1,
+            "bit_diffs": 0
+          },
+          {
+            "case": "Full SFT+DPO Dense (85% changed, +/-1..8 ULP)",
+            "raw_mb": 256.0,
+            "wire_mb": 66.71,
+            "saved_pct": 73.94,
+            "raw_pcie_ms": 10.168,
+            "korthil_e2e_ms": 4.175,
+            "speedup_vs_pcie": 2.44,
+            "eff_swap_gbps": 61.3,
+            "encode_ms": 134.6,
+            "bit_diffs": 0
+          }
+        ]
+      }
+    },
+    {
+      "tag": "H100",
+      "doctor": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "sm_arch": 90,
+        "hbm_gb": 85.03,
+        "torch_version": "2.5.1+cu124",
+        "engine": "V4-SS Hopper WGMMA (sm_90a)",
+        "vllm_plugin_available": false,
+        "weight_65536_diffs": 0,
+        "kv25_65536_diffs": 0,
+        "ulp_gpu_65536_diffs": 0,
+        "all_bit_exact": true
+      },
+      "bench": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "sm_arch": 90,
+        "hbm_gb": 85.03,
+        "torch_version": "2.5.1+cu124",
+        "engine": "V4-SS Hopper WGMMA (sm_90a)",
+        "vllm_plugin_available": false,
+        "shape_name": "Llama-3-70B gate_up_proj (57344x8192)",
+        "M": 57344,
+        "K": 8192,
+        "raw_mb": 939.52,
+        "korthil_mb": 657.91,
+        "saved_pct": 29.97,
+        "bpw": 11.2,
+        "pack_ms": 171.43,
+        "bit_diffs": 0,
+        "batches": [
+          {
+            "B": 1,
+            "cublas_ms": 0.3241,
+            "korthil_ms": 0.2376,
+            "speedup": 1.364,
+            "cublas_gbps": 2898.7,
+            "korthil_eff_gbps": 3954.6,
+            "cosine": 1.0
+          },
+          {
+            "B": 2,
+            "cublas_ms": 0.3257,
+            "korthil_ms": 0.2383,
+            "speedup": 1.367,
+            "cublas_gbps": 2884.4,
+            "korthil_eff_gbps": 3942.2,
+            "cosine": 1.0
+          },
+          {
+            "B": 4,
+            "cublas_ms": 0.3243,
+            "korthil_ms": 0.2403,
+            "speedup": 1.35,
+            "cublas_gbps": 2897.2,
+            "korthil_eff_gbps": 3910.2,
+            "cosine": 1.0
+          },
+          {
+            "B": 8,
+            "cublas_ms": 0.3372,
+            "korthil_ms": 0.2442,
+            "speedup": 1.381,
+            "cublas_gbps": 2786.0,
+            "korthil_eff_gbps": 3847.3,
+            "cosine": 1.0
+          },
+          {
+            "B": 16,
+            "cublas_ms": 0.3405,
+            "korthil_ms": 0.2597,
+            "speedup": 1.311,
+            "cublas_gbps": 2759.5,
+            "korthil_eff_gbps": 3617.1,
+            "cosine": 1.0
+          },
+          {
+            "B": 32,
+            "cublas_ms": 0.3423,
+            "korthil_ms": 0.305,
+            "speedup": 1.123,
+            "cublas_gbps": 2744.4,
+            "korthil_eff_gbps": 3080.7,
+            "cosine": 1.0
+          }
+        ]
+      },
+      "hotswap": {
+        "korthil_version": "0.1.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "sm_arch": 90,
+        "hbm_gb": 85.03,
+        "torch_version": "2.5.1+cu124",
+        "engine": "V4-SS Hopper WGMMA (sm_90a)",
+        "vllm_plugin_available": false,
+        "pcie_h2d_gbps": 14.43,
+        "cases": [
+          {
+            "case": "RLVR Sparse (5% changed, +/-1..2 ULP)",
+            "raw_mb": 256.0,
+            "wire_mb": 7.15,
+            "saved_pct": 97.21,
+            "raw_pcie_ms": 17.739,
+            "korthil_e2e_ms": 0.92,
+            "speedup_vs_pcie": 19.27,
+            "eff_swap_gbps": 278.1,
+            "encode_ms": 752.5,
+            "bit_diffs": 0
+          },
+          {
+            "case": "Full SFT+DPO Dense (85% changed, +/-1..8 ULP)",
+            "raw_mb": 256.0,
+            "wire_mb": 66.71,
+            "saved_pct": 73.94,
+            "raw_pcie_ms": 17.739,
+            "korthil_e2e_ms": 5.06,
+            "speedup_vs_pcie": 3.51,
+            "eff_swap_gbps": 50.6,
+            "encode_ms": 98.5,
+            "bit_diffs": 0
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "model": "shuttleai/shuttle-3.1-aesthetic",
+  "prompt": "Architectural photograph of a sleek minimalist obsidian and emerald glass data center atrium at twilight, crisp reflections on dark basalt stone floor, warm tungsten interior accents, 85mm lens, ultra sharp detail, natural lighting",
+  "download": {
+    "download_seconds": 0.0,
+    "cached": true
+  },
+  "l4_24gb_oom_vs_fits": {
+    "gpu": "NVIDIA L4",
+    "gpu_total_gb": 23.71,
+    "raw_bf16_oom": true,
+    "raw_bf16_error": "CUDA out of memory. Tried to allocate 18.00 MiB. GPU 0 has a total capacity of 22.08 GiB of which 18.12 MiB is free. Process 1 has 22.06 GiB memory in use. Of the allocated memory 21.82 GiB is allocated by PyTorch, and 7.68 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memo",
+    "korthil_fits": true,
+    "pack_seconds": 9.93,
+    "pack_stats": {
+      "layers_compressed": 494,
+      "layers_skipped": 8,
+      "raw_linear_gb": 23.417,
+      "korthil_linear_gb": 17.049,
+      "linear_saved_pct": 27.19,
+      "bit_diffs": 0
+    },
+    "korthil_transformer_hbm_gb": 17.468,
+    "korthil_peak_hbm_gb": 20.189,
+    "gen_1024_4step_seconds": 8.94
+  },
+  "h100_pixel_parity": {
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "raw_hbm_gb": 23.992,
+    "korthil_hbm_gb": 17.019,
+    "hbm_saved_gb": 6.973,
+    "linear_compression": {
+      "layers_compressed": 502,
+      "skipped_tied_linear": 0,
+      "skipped_high_escape_linear": 0,
+      "qkv_blocks_fused": 0,
+      "mlp_blocks_fused": 0,
+      "raw_linear_bytes": 23776198656,
+      "korthil_linear_bytes": 16764108394,
+      "saved_pct": 29.49205784933361,
+      "layers_verified_bit_exact": 502,
+      "all_bit_exact": true
+    },
+    "pack_seconds": 1.98,
+    "raw_gen_1024_seconds": 1.062,
+    "korthil_gen_1024_seconds": 1.106,
+    "korthil_unpack_exact_seconds": 1.129,
+    "max_abs_pixel_diff": 186,
+    "exact_pixel_channels": 617432,
+    "total_pixel_channels": 3145728,
+    "psnr_db": 31.11,
+    "unpack_mode_max_abs_pixel_diff": 0,
+    "unpack_mode_psnr_db": "inf",
+    "bit_exact_image_unpack_mode": true
+  }
+}
