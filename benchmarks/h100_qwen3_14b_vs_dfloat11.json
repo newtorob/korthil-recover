@@ -1,0 +1,655 @@
+{
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_total_gb": 85.03,
+  "torch_version": "2.5.1+cu124",
+  "model_raw": "Qwen/Qwen3-14B",
+  "model_dfloat11": "DFloat11/Qwen3-14B-DF11",
+  "raw_bf16": {
+    "hbm_gb": 29.537,
+    "parity": {
+      "prompt_tokens": 21,
+      "gen_tokens": 64,
+      "wall_seconds": 1.6369,
+      "e2e_tok_s": 39.1,
+      "token_ids": [
+        7281,
+        11,
+        6286,
+        279,
+        3476,
+        315,
+        279,
+        6529,
+        16953,
+        304,
+        419,
+        2266,
+        13,
+        13850,
+        33394,
+        13388,
+        279,
+        16895,
+        4628,
+        315,
+        3078,
+        460,
+        46719,
+        3460,
+        4128,
+        4119,
+        320,
+        4086,
+        21634,
+        8,
+        389,
+        6481,
+        70403,
+        1576,
+        1493,
+        4119,
+        1373,
+        20757,
+        323,
+        1550,
+        66768,
+        821,
+        30611,
+        1948,
+        279,
+        22670,
+        594,
+        4938,
+        323,
+        279,
+        12564,
+        8153,
+        13,
+        11954,
+        47116,
+        11,
+        1817,
+        3950,
+        9471,
+        3019,
+        17601,
+        31788,
+        279,
+        1614
+      ],
+      "text_preview": " Also, mention the role of the attention mechanism in this context. Memory bandwidth limits the decode speed of autoregressive large language models (LLMs) on m"
+    },
+    "eager": [
+      {
+        "B": 1,
+        "ms_per_step": 24.045,
+        "agg_tok_s": 41.59,
+        "per_user_tok_s": 41.59
+      },
+      {
+        "B": 4,
+        "ms_per_step": 34.945,
+        "agg_tok_s": 114.46,
+        "per_user_tok_s": 28.62
+      },
+      {
+        "B": 8,
+        "ms_per_step": 25.108,
+        "agg_tok_s": 318.62,
+        "per_user_tok_s": 39.83
+      },
+      {
+        "B": 16,
+        "ms_per_step": 25.507,
+        "agg_tok_s": 627.28,
+        "per_user_tok_s": 39.2
+      },
+      {
+        "B": 32,
+        "ms_per_step": 28.369,
+        "agg_tok_s": 1127.97,
+        "per_user_tok_s": 35.25
+      },
+      {
+        "B": 64,
+        "ms_per_step": 30.166,
+        "agg_tok_s": 2121.57,
+        "per_user_tok_s": 33.15
+      }
+    ],
+    "cudagraph": {
+      "supported": true,
+      "outputs_valid": true,
+      "rows": [
+        {
+          "B": 1,
+          "ms_per_step": 15.071,
+          "agg_tok_s": 66.35,
+          "per_user_tok_s": 66.35,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 4,
+          "ms_per_step": 16.089,
+          "agg_tok_s": 248.61,
+          "per_user_tok_s": 62.15,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 8,
+          "ms_per_step": 16.933,
+          "agg_tok_s": 472.45,
+          "per_user_tok_s": 59.06,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 16,
+          "ms_per_step": 18.467,
+          "agg_tok_s": 866.43,
+          "per_user_tok_s": 54.15,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 32,
+          "ms_per_step": 20.198,
+          "agg_tok_s": 1584.31,
+          "per_user_tok_s": 49.51,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 64,
+          "ms_per_step": 24.969,
+          "agg_tok_s": 2563.22,
+          "per_user_tok_s": 40.05,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        }
+      ]
+    }
+  },
+  "fused_bf16_cublas": {
+    "hbm_gb": 29.805,
+    "fusion": {
+      "qkv_blocks_fused": 40,
+      "mlp_blocks_fused": 40
+    },
+    "eager": [
+      {
+        "B": 1,
+        "ms_per_step": 23.066,
+        "agg_tok_s": 43.35,
+        "per_user_tok_s": 43.35
+      },
+      {
+        "B": 4,
+        "ms_per_step": 25.296,
+        "agg_tok_s": 158.13,
+        "per_user_tok_s": 39.53
+      },
+      {
+        "B": 8,
+        "ms_per_step": 23.165,
+        "agg_tok_s": 345.34,
+        "per_user_tok_s": 43.17
+      },
+      {
+        "B": 16,
+        "ms_per_step": 23.921,
+        "agg_tok_s": 668.87,
+        "per_user_tok_s": 41.8
+      },
+      {
+        "B": 32,
+        "ms_per_step": 24.199,
+        "agg_tok_s": 1322.39,
+        "per_user_tok_s": 41.32
+      },
+      {
+        "B": 64,
+        "ms_per_step": 30.307,
+        "agg_tok_s": 2111.73,
+        "per_user_tok_s": 33.0
+      }
+    ],
+    "cudagraph": {
+      "supported": true,
+      "outputs_valid": true,
+      "rows": [
+        {
+          "B": 1,
+          "ms_per_step": 14.44,
+          "agg_tok_s": 69.25,
+          "per_user_tok_s": 69.25,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 4,
+          "ms_per_step": 15.417,
+          "agg_tok_s": 259.45,
+          "per_user_tok_s": 64.86,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 8,
+          "ms_per_step": 16.229,
+          "agg_tok_s": 492.96,
+          "per_user_tok_s": 61.62,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 16,
+          "ms_per_step": 17.84,
+          "agg_tok_s": 896.88,
+          "per_user_tok_s": 56.05,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 32,
+          "ms_per_step": 19.903,
+          "agg_tok_s": 1607.8,
+          "per_user_tok_s": 50.24,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 64,
+          "ms_per_step": 24.743,
+          "agg_tok_s": 2586.63,
+          "per_user_tok_s": 40.42,
+          "graph_logit_cosine": 1.0,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        }
+      ]
+    }
+  },
+  "korthil_v4ss": {
+    "hbm_gb": 21.826,
+    "total_hbm_saved_pct": 26.11,
+    "pack_seconds": 2.32,
+    "compression_stats": {
+      "layers_compressed": 161,
+      "skipped_tied_linear": 0,
+      "skipped_high_escape_linear": 0,
+      "qkv_blocks_fused": 0,
+      "mlp_blocks_fused": 0,
+      "raw_linear_bytes": 27979939840,
+      "korthil_linear_bytes": 19799310866,
+      "saved_pct": 29.237478782227434,
+      "layers_verified_bit_exact": 161,
+      "all_bit_exact": true
+    },
+    "parity": {
+      "prompt_tokens": 21,
+      "gen_tokens": 64,
+      "wall_seconds": 1.6395,
+      "e2e_tok_s": 39.04,
+      "token_ids": [
+        7281,
+        11,
+        6286,
+        279,
+        3476,
+        315,
+        279,
+        6529,
+        16953,
+        304,
+        419,
+        2266,
+        13,
+        13850,
+        33394,
+        13388,
+        279,
+        16895,
+        4628,
+        315,
+        3078,
+        460,
+        46719,
+        3460,
+        4128,
+        4119,
+        320,
+        4086,
+        21634,
+        8,
+        389,
+        6481,
+        70403,
+        1576,
+        1493,
+        4119,
+        1373,
+        20757,
+        323,
+        1550,
+        66768,
+        821,
+        30611,
+        1948,
+        279,
+        22670,
+        594,
+        4938,
+        323,
+        279,
+        12564,
+        8153,
+        13,
+        11954,
+        47116,
+        11,
+        1817,
+        3950,
+        9471,
+        3019,
+        17601,
+        31788,
+        279,
+        1614
+      ],
+      "text_preview": " Also, mention the role of the attention mechanism in this context. Memory bandwidth limits the decode speed of autoregressive large language models (LLMs) on m",
+      "exact_vs_raw": "64/64"
+    },
+    "eager": [
+      {
+        "B": 1,
+        "ms_per_step": 21.744,
+        "agg_tok_s": 45.99,
+        "per_user_tok_s": 45.99
+      },
+      {
+        "B": 4,
+        "ms_per_step": 23.837,
+        "agg_tok_s": 167.81,
+        "per_user_tok_s": 41.95
+      },
+      {
+        "B": 8,
+        "ms_per_step": 20.362,
+        "agg_tok_s": 392.9,
+        "per_user_tok_s": 49.11
+      },
+      {
+        "B": 16,
+        "ms_per_step": 20.837,
+        "agg_tok_s": 767.86,
+        "per_user_tok_s": 47.99
+      },
+      {
+        "B": 32,
+        "ms_per_step": 26.055,
+        "agg_tok_s": 1228.15,
+        "per_user_tok_s": 38.38
+      },
+      {
+        "B": 64,
+        "ms_per_step": 31.95,
+        "agg_tok_s": 2003.13,
+        "per_user_tok_s": 31.3
+      }
+    ],
+    "cudagraph": {
+      "supported": true,
+      "outputs_valid": true,
+      "rows": [
+        {
+          "B": 1,
+          "ms_per_step": 12.224,
+          "agg_tok_s": 81.8,
+          "per_user_tok_s": 81.8,
+          "graph_logit_cosine": 0.999992,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 4,
+          "ms_per_step": 13.294,
+          "agg_tok_s": 300.89,
+          "per_user_tok_s": 75.22,
+          "graph_logit_cosine": 0.999979,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 8,
+          "ms_per_step": 14.314,
+          "agg_tok_s": 558.88,
+          "per_user_tok_s": 69.86,
+          "graph_logit_cosine": 0.999984,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 16,
+          "ms_per_step": 16.222,
+          "agg_tok_s": 986.32,
+          "per_user_tok_s": 61.65,
+          "graph_logit_cosine": 0.999954,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 32,
+          "ms_per_step": 19.694,
+          "agg_tok_s": 1624.88,
+          "per_user_tok_s": 50.78,
+          "graph_logit_cosine": 0.999978,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        },
+        {
+          "B": 64,
+          "ms_per_step": 26.2,
+          "agg_tok_s": 2442.78,
+          "per_user_tok_s": 38.17,
+          "graph_logit_cosine": 0.999966,
+          "graph_argmax_match": true,
+          "graph_has_nan": false
+        }
+      ]
+    }
+  },
+  "dfloat11": {
+    "hbm_gb": 20.806,
+    "total_hbm_saved_pct": 29.56,
+    "load_seconds": 13.01,
+    "parity": {
+      "prompt_tokens": 21,
+      "gen_tokens": 64,
+      "wall_seconds": 4.785,
+      "e2e_tok_s": 13.38,
+      "token_ids": [
+        7281,
+        11,
+        6286,
+        279,
+        3476,
+        315,
+        279,
+        6529,
+        16953,
+        304,
+        419,
+        2266,
+        13,
+        13850,
+        33394,
+        13388,
+        279,
+        16895,
+        4628,
+        315,
+        3078,
+        460,
+        46719,
+        3460,
+        4128,
+        4119,
+        320,
+        4086,
+        21634,
+        8,
+        389,
+        6481,
+        70403,
+        1576,
+        1493,
+        4119,
+        1373,
+        20757,
+        323,
+        1550,
+        66768,
+        821,
+        30611,
+        1948,
+        279,
+        22670,
+        594,
+        4938,
+        323,
+        279,
+        12564,
+        8153,
+        13,
+        11954,
+        47116,
+        11,
+        1817,
+        3950,
+        9471,
+        3019,
+        17601,
+        31788,
+        279,
+        1614
+      ],
+      "text_preview": " Also, mention the role of the attention mechanism in this context. Memory bandwidth limits the decode speed of autoregressive large language models (LLMs) on m",
+      "exact_vs_raw": "64/64"
+    },
+    "eager": [
+      {
+        "B": 1,
+        "ms_per_step": 73.757,
+        "agg_tok_s": 13.56,
+        "per_user_tok_s": 13.56
+      },
+      {
+        "B": 4,
+        "ms_per_step": 74.504,
+        "agg_tok_s": 53.69,
+        "per_user_tok_s": 13.42
+      },
+      {
+        "B": 8,
+        "ms_per_step": 75.412,
+        "agg_tok_s": 106.08,
+        "per_user_tok_s": 13.26
+      },
+      {
+        "B": 16,
+        "ms_per_step": 77.585,
+        "agg_tok_s": 206.23,
+        "per_user_tok_s": 12.89
+      },
+      {
+        "B": 32,
+        "ms_per_step": 80.495,
+        "agg_tok_s": 397.54,
+        "per_user_tok_s": 12.42
+      },
+      {
+        "B": 64,
+        "ms_per_step": 86.021,
+        "agg_tok_s": 744.01,
+        "per_user_tok_s": 11.63
+      }
+    ],
+    "cudagraph": {
+      "supported": true,
+      "outputs_valid": false,
+      "rows": [
+        {
+          "B": 1,
+          "ms_per_step": 15.087,
+          "agg_tok_s": 66.28,
+          "per_user_tok_s": 66.28,
+          "graph_logit_cosine": 0.442749,
+          "graph_argmax_match": false,
+          "graph_has_nan": false
+        },
+        {
+          "B": 4,
+          "ms_per_step": 16.085,
+          "agg_tok_s": 248.68,
+          "per_user_tok_s": 62.17,
+          "graph_logit_cosine": 0.017584,
+          "graph_argmax_match": false,
+          "graph_has_nan": false
+        },
+        {
+          "B": 8,
+          "ms_per_step": 16.905,
+          "agg_tok_s": 473.22,
+          "per_user_tok_s": 59.15,
+          "graph_logit_cosine": 0.04194,
+          "graph_argmax_match": false,
+          "graph_has_nan": false
+        },
+        {
+          "B": 16,
+          "ms_per_step": 18.475,
+          "agg_tok_s": 866.05,
+          "per_user_tok_s": 54.13,
+          "graph_logit_cosine": 0.081323,
+          "graph_argmax_match": false,
+          "graph_has_nan": false
+        },
+        {
+          "B": 32,
+          "ms_per_step": 20.187,
+          "agg_tok_s": 1585.21,
+          "per_user_tok_s": 49.54,
+          "graph_logit_cosine": 0.065396,
+          "graph_argmax_match": false,
+          "graph_has_nan": false
+        },
+        {
+          "B": 64,
+          "ms_per_step": 24.965,
+          "agg_tok_s": 2563.62,
+          "per_user_tok_s": 40.06,
+          "graph_logit_cosine": 0.032185,
+          "graph_argmax_match": false,
+          "graph_has_nan": false
+        }
+      ]
+    }
+  },
+  "download": {
+    "download_seconds": 0.0
+  }
+}
