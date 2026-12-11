@@ -72,10 +72,10 @@ Raw JSON outputs captured on NVIDIA H100 80GB HBM3 SXM5 (`sm_90a`, `3,350 GB/s` 
 
 ## Self-Serve Evaluation Wheel & Commercial Pilots
 
-Test the compiled multi-arch Korthil CUDA wheel (`sm_75` through `sm_90a`, zero source code exposed, evaluation license) on your own NVIDIA GPU in 60 seconds:
+Test the compiled multi-arch Korthil CUDA wheel ([PyPI](https://pypi.org/project/korthil/), `sm_75` through `sm_90a`, zero source code exposed, evaluation license) on your own NVIDIA GPU in 60 seconds:
 
 ```bash
-pip install --extra-index-url https://korthil.com/simple korthil
+pip install korthil
 korthil doctor && korthil bench
 ```
 
